@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노그램 (NoGram) 개인정보처리방침 · Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #F2EEE6;
+      --surface: #FBF9F5;
+      --stone: #E7E1D6;
+      --line: #DDD5C8;
+      --ink: #2B2823;
+      --muted: #6E685E;
+      --accent: #66806A;
+      --accent-soft: #DCE4D8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header { margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.4px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 10px; font-size: 16px; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    li { margin-bottom: 6px; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">노그램 · NoGram</span>
+      <h1>개인정보처리방침</h1>
+      <p class="sub">시행일: 2026년 12월 9일 · Local-First Privacy Policy</p>
+    </header>
+
+    <section class="card">
+      <h2>핵심 원칙</h2>
+      <ul>
+        <li>노그램(NoGram)은 회원가입이나 로그인을 요구하지 않습니다.</li>
+        <li>사용자의 식사 기록, 사진, 신체 목표 설정은 노그램 서버에 저장하지 않고 사용자 기기 내부에만 보관합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>1. 헬스 커넥트(Health Connect) 권한 및 제한적 사용</h2>
+      <ul>
+        <li><strong>영양(NUTRITION) 읽기/쓰기</strong>: 기록한 식단을 헬스 커넥트에 동기화하고, 다른 헬스 앱의 섭취 기록을 함께 표시하기 위해 사용합니다.</li>
+        <li><strong>체중(WEIGHT) 및 소비 칼로리 읽기</strong>: 14일 적응형 하루 소비 칼로리 리포트 계산을 위해 사용합니다.</li>
+        <li>헬스 커넥트 데이터는 앱 내 핵심 기능 제공 목적 외에 광고, 마케팅, 제3자 판매에 일절 사용하지 않으며 Google Health Connect Permissions Policy(Limited Use)를 준수합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. 노그램 AI 분석 및 익명 기기 해시</h2>
+      <ul>
+        <li>식사 사진·텍스트는 영양 분석을 위해 HTTPS 암호화 통신으로 Google Gemini API에 전달되며, 응답 즉시 파기되어 노그램 서버에 보관되지 않습니다.</li>
+        <li>월 무료 사용 횟수(월 5회) 및 프로모션 코드 중복 사용 방지를 위해 기기 식별자를 단방향 해시(복원 불가)로 변환해 사용 횟수(정수)만 서버에서 확인합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. 데이터 삭제 및 문의처</h2>
+      <ul>
+        <li>앱 내 기록 삭제 또는 앱 제거 시 기기 내부 데이터는 즉시 삭제됩니다.</li>
+        <li>헬스 커넥트 권한은 안드로이드 설정 &gt; 헬스 커넥트에서 언제든 철회할 수 있습니다.</li>
+        <li>문의: <strong>eejyng94@gmail.com</strong></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>English Summary (Privacy Policy)</h2>
+      <ul>
+        <li>NoGram requires no account or login. Meal logs, photos, and profile settings are stored locally on your device.</li>
+        <li>Health Connect data (Nutrition, Weight, Calories Burned) is used strictly to sync meals and compute your 14-day adaptive calorie report, in full compliance with Google Health Connect Limited Use policies.</li>
+        <li>Meal photos/text sent for AI nutrition estimation are processed transiently and never stored on NoGram servers. Only a one-way hashed anonymous device identifier and monthly usage count are stored to enforce free-tier limits.</li>
+        <li>Contact: <strong>eejyng94@gmail.com</strong></li>
+      </ul>
+    </section>
+
+    <footer>© 2026 NoGram. All rights reserved.</footer>
+  </main>
+</body>
+</html>
