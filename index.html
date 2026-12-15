@@ -254,8 +254,8 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-phone"><img src="assets/02_korean_ai_scale.jpg" alt="NoGram AI Meal Detection" /></div>
-        <div class="hero-phone offset"><img src="assets/03_samsung_health_sync.jpg" alt="Samsung Health Auto Sync" /></div>
+        <div class="hero-phone"><img src="assets/02_korean_ai_scale.jpg" data-src-ko="assets/02_korean_ai_scale.jpg" data-src-en="assets/en/02_pasta_ai_scale.jpg" alt="NoGram AI Meal Detection" /></div>
+        <div class="hero-phone offset"><img src="assets/03_samsung_health_sync.jpg" data-src-ko="assets/03_samsung_health_sync.jpg" data-src-en="assets/en/03_samsung_health_sync.jpg" alt="Samsung Health Auto Sync" /></div>
       </div>
     </section>
 
@@ -298,12 +298,12 @@
         <p data-i18n="scr_sub">복잡한 숫자 표 대신 따뜻한 크림·세이지 톤으로 매일 열어보고 싶은 식단 기록 화면을 만들었습니다.</p>
       </div>
       <div class="gallery-wrap">
-        <div class="shot-card"><img src="assets/01_home.jpg" alt="NoGram Home" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/02_korean_ai_scale.jpg" alt="NoGram AI Analysis" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/03_samsung_health_sync.jpg" alt="Samsung Health Sync" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/05_split_sync.jpg" alt="Shared Meal Split" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/06_history.jpg" alt="Meal Calendar" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/07_report.jpg" alt="14-Day Adaptive Report" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/01_home.jpg" data-src-ko="assets/01_home.jpg" data-src-en="assets/en/01_home.jpg" alt="NoGram Home" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/02_korean_ai_scale.jpg" data-src-ko="assets/02_korean_ai_scale.jpg" data-src-en="assets/en/02_pasta_ai_scale.jpg" alt="NoGram AI Analysis" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/03_samsung_health_sync.jpg" data-src-ko="assets/03_samsung_health_sync.jpg" data-src-en="assets/en/03_samsung_health_sync.jpg" alt="Samsung Health Sync" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/05_split_sync.jpg" data-src-ko="assets/05_split_sync.jpg" data-src-en="assets/en/05_split_sync.jpg" alt="Shared Meal Split" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/06_history.jpg" data-src-ko="assets/06_history.jpg" data-src-en="assets/en/06_history.jpg" alt="Meal Calendar" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/07_report.jpg" data-src-ko="assets/07_report.jpg" data-src-en="assets/en/07_report.jpg" alt="14-Day Adaptive Report" loading="lazy" /></div>
       </div>
     </section>
 
@@ -477,6 +477,9 @@
       document.querySelectorAll("[data-i18n-html]").forEach((el) => {
         const k = el.dataset.i18nHtml;
         if (k in t) el.innerHTML = t[k];
+      });
+      document.querySelectorAll("img[data-src-ko][data-src-en]").forEach((img) => {
+        img.src = lang === "en" ? img.dataset.srcEn : img.dataset.srcKo;
       });
       document.querySelectorAll("[data-set-lang]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.setLang === lang);
