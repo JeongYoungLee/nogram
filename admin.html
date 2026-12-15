@@ -226,9 +226,9 @@
 
       <!-- Tabs -->
       <div class="tabs">
-        <button class="tab active" data-tab="codes">프로모션 코드 관리</button>
-        <button class="tab" data-tab="redemptions">프로모션 적용 내역</button>
-        <button class="tab" data-tab="usage">이번 달 AI 사용량</button>
+        <button class="tab active" data-tab="codes">프로모션 코드 관리 (<span id="tabCodesCount" class="num">0</span>)</button>
+        <button class="tab" data-tab="redemptions">프로모션 적용 내역 (<span id="tabRedemptionsCount" class="num">0</span>)</button>
+        <button class="tab" data-tab="usage">이번 달 AI 사용량 (<span id="tabUsageCount" class="num">0</span>)</button>
       </div>
 
       <!-- Tab 1: 프로모션 코드 -->
@@ -283,7 +283,7 @@
       <!-- Tab 2: 프로모션 적용 내역 -->
       <section id="tab-redemptions" class="hidden">
         <div class="card">
-          <h2>최근 프로모션 코드 적용 내역</h2>
+          <h2>최근 프로모션 코드 적용 내역 (<span id="redemptionCount" class="num">0</span>건 · 적용 중 <span id="redemptionActiveCount" class="num">0</span>건)</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -305,7 +305,7 @@
       <!-- Tab 3: AI 사용량 -->
       <section id="tab-usage" class="hidden">
         <div class="card">
-          <h2>월별 무료 노그램 AI 사용 기기 (<span id="usageMonth"></span>)</h2>
+          <h2>월별 무료 노그램 AI 사용 기기 · <span id="usageMonth"></span> (<span id="usageCount" class="num">0</span>대 · 누적 <span id="usageCallsCount" class="num">0</span>회)</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -382,7 +382,8 @@
     }
 
     function renderCodes(codes) {
-      $("codeCount").textContent = codes.length;
+      $("codeCount").textContent = codes.length.toLocaleString();
+      $("tabCodesCount").textContent = codes.length.toLocaleString();
       const now = Date.now();
       const tbody = $("codesTbody");
       if (!codes.length) {
@@ -417,6 +418,10 @@
 
     function renderRedemptions(list) {
       const now = Date.now();
+      const activeCount = list.filter((r) => new Date(r.pro_until).getTime() > now).length;
+      $("redemptionCount").textContent = list.length.toLocaleString();
+      $("redemptionActiveCount").textContent = activeCount.toLocaleString();
+      $("tabRedemptionsCount").textContent = list.length.toLocaleString();
       const tbody = $("redemptionsTbody");
       if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px;">아직 프로모션 코드 사용 내역이 없습니다.</td></tr>`;
@@ -441,6 +446,10 @@
     }
 
     function renderUsage(list, freeQuota) {
+      const totalCalls = list.reduce((sum, u) => sum + (Number(u.used_count) || 0), 0);
+      $("usageCount").textContent = list.length.toLocaleString();
+      $("usageCallsCount").textContent = totalCalls.toLocaleString();
+      $("tabUsageCount").textContent = list.length.toLocaleString();
       const tbody = $("usageTbody");
       if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px;">해당 월의 무료 AI 사용 기록이 없습니다.</td></tr>`;
