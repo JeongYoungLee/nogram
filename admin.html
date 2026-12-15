@@ -150,6 +150,24 @@
     }
     .toast.show { opacity: 1; }
 
+    /* Edit Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(31, 29, 26, 0.42);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      width: 100%; max-width: 420px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 22px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(31, 29, 26, 0.18);
+    }
+    .modal-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .modal-card .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .modal-field { margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
     @media (max-width: 860px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .create-grid { grid-template-columns: 1fr 1fr; }
@@ -380,6 +398,37 @@
 
   <div id="toast" class="toast"></div>
 
+  <!-- 프로모션 코드 수정 모달 -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>프로모션 코드 수정</h3>
+      <div class="sub">코드 <strong id="eCodeLabel" class="mono"></strong>의 제공 기간·최대 인원·만료일을 변경합니다.</div>
+      <form id="editForm">
+        <input id="eCode" type="hidden" />
+        <div class="modal-field">
+          <label class="field-label" for="eDays">제공 기간 (무료 일수)</label>
+          <input id="eDays" type="number" min="1" max="3650" required />
+        </div>
+        <div class="modal-field">
+          <label class="field-label" for="eMax">최대 인원 (비우면 무제한)</label>
+          <input id="eMax" type="number" min="1" placeholder="무제한" />
+        </div>
+        <div class="modal-field">
+          <label class="field-label" for="eExp">코드 만료일 (비우면 제한 없음)</label>
+          <div class="code-input-row">
+            <input id="eExp" type="date" />
+            <button type="button" id="eExpClearBtn" class="btn btn-stone btn-sm" style="white-space:nowrap;">제한 없음</button>
+          </div>
+        </div>
+        <div id="editErr" class="err hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="editCancelBtn" class="btn btn-stone">취소</button>
+          <button type="submit" id="editSaveBtn" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://tuvgbpwpljvbghxxdnjd.supabase.co/functions/v1/admin-api";
     const PW_KEY = "nogram_admin_pw";
@@ -473,6 +522,7 @@
             <td class="num">${fmtDate(c.expires_at)}</td>
             <td>${badge}</td>
             <td class="actions">
+              <button class="btn btn-sm btn-stone" data-edit-code="${esc(c.code)}">수정</button>
               <button class="btn btn-sm ${c.active ? "btn-oak" : "btn-primary"}" data-toggle="${esc(c.code)}" data-next="${!c.active}">
                 ${c.active ? "중지" : "활성화"}
               </button>
@@ -649,7 +699,66 @@
       }
     });
 
+    function toKstDateInput(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+      return `${kst.getUTCFullYear()}-${String(kst.getUTCMonth()+1).padStart(2,"0")}-${String(kst.getUTCDate()).padStart(2,"0")}`;
+    }
+
+    function openEditModal(code) {
+      const item = (currentData?.codes || []).find((c) => c.code === code);
+      if (!item) return;
+      $("eCode").value = item.code;
+      $("eCodeLabel").textContent = item.code;
+      $("eDays").value = item.days ?? 30;
+      $("eMax").value = item.max_uses ?? "";
+      $("eExp").value = toKstDateInput(item.expires_at);
+      $("editErr").classList.add("hidden");
+      $("editModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      $("editModal").classList.add("hidden");
+    }
+
+    $("editCancelBtn").addEventListener("click", closeEditModal);
+    $("eExpClearBtn").addEventListener("click", () => { $("eExp").value = ""; });
+    $("editModal").addEventListener("click", (e) => {
+      if (e.target === $("editModal")) closeEditModal();
+    });
+
+    $("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("editErr").classList.add("hidden");
+      $("editSaveBtn").disabled = true;
+      try {
+        const expVal = $("eExp").value;
+        await api({
+          action: "update_code",
+          code: $("eCode").value,
+          days: Number($("eDays").value),
+          max_uses: $("eMax").value ? Number($("eMax").value) : null,
+          expires_at: expVal ? `${expVal}T23:59:59+09:00` : null,
+        });
+        closeEditModal();
+        await loadDashboard();
+        showToast("프로모션 코드 설정을 수정했습니다.");
+      } catch (err) {
+        $("editErr").textContent = err.message;
+        $("editErr").classList.remove("hidden");
+      } finally {
+        $("editSaveBtn").disabled = false;
+      }
+    });
+
     document.body.addEventListener("click", async (e) => {
+      const editEl = e.target.closest("[data-edit-code]");
+      if (editEl) {
+        openEditModal(editEl.dataset.editCode);
+        return;
+      }
       const copyEl = e.target.closest("[data-copy]");
       if (copyEl) {
         await navigator.clipboard.writeText(copyEl.dataset.copy);
