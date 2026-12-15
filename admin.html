@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>노그램 관리자 — NoGram Admin</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #F2EEE6;
+      --surface: #FBF9F5;
+      --stone: #E7E1D6;
+      --line: #DDD6C9;
+      --ink: #1F1D1A;
+      --muted: #69635A;
+      --sage: #66806A;
+      --sage-dark: #4B634F;
+      --sage-soft: #E5ECE5;
+      --oak: #A0714A;
+      --oak-soft: #F4EAE1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 390px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 24px; padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(31,29,26,0.08);
+    }
+    .login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .login-brand img { width: 40px; height: 40px; border-radius: 11px; }
+    .login-card h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+    .login-card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+    /* Form Controls */
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="month"] {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font-size: 14px; outline: none; transition: border-color .15s;
+    }
+    input:focus { border-color: var(--sage); background: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      border: none; cursor: pointer; transition: background .15s, opacity .15s;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--sage); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--sage-dark); }
+    .btn-stone { background: var(--stone); color: var(--ink); }
+    .btn-stone:hover:not(:disabled) { background: #DCD4C6; }
+    .btn-oak { background: var(--oak-soft); color: var(--oak); }
+    .btn-oak:hover:not(:disabled) { background: #EAD9CA; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* App Layout */
+    header {
+      background: rgba(251, 249, 245, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
+    }
+    .topbar {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .topbar-left img { width: 30px; height: 30px; border-radius: 8px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topbar-right input[type="month"] { width: auto; padding: 7px 11px; font-size: 13px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 18px 20px;
+    }
+    .kpi .label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .kpi .val { font-size: 28px; font-weight: 700; letter-spacing: -0.6px; }
+    .kpi .val.sage { color: var(--sage-dark); }
+    .kpi .val.oak { color: var(--oak); }
+    .kpi .hint { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex; gap: 6px; background: var(--stone);
+      padding: 4px; border-radius: 14px; margin-bottom: 18px;
+    }
+    .tab {
+      padding: 8px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      color: var(--muted); background: transparent; border: none; cursor: pointer;
+    }
+    .tab.active { background: var(--surface); color: var(--sage-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.2px; }
+    .create-grid { display: grid; grid-template-columns: 1.5fr 0.8fr 0.9fr 1.1fr auto; gap: 10px; align-items: end; }
+    .code-input-row { display: flex; gap: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted);
+      padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    td { padding: 12px; border-bottom: 1px solid rgba(221,214,201,0.55); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .code-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--line);
+      padding: 4px 10px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .code-pill:hover { border-color: var(--sage); color: var(--sage-dark); }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+    .badge.ok { background: var(--sage-soft); color: var(--sage-dark); }
+    .badge.off { background: var(--stone); color: var(--muted); }
+    .badge.warn { background: var(--oak-soft); color: var(--oak); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--muted); }
+    .actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+
+    .err { color: var(--oak); font-size: 13px; margin-top: 10px; font-weight: 500; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 500; box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      z-index: 100; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .create-grid { grid-template-columns: 1fr 1fr; }
+      .create-grid > :first-child { grid-column: 1 / -1; }
+      .create-grid > :last-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 로그인 게이트 -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/icon.png" alt="노그램" />
+        <div>
+          <h1>노그램 관리자</h1>
+          <div style="font-size:12px;color:var(--muted);">NoGram Admin Console</div>
+        </div>
+      </div>
+      <p class="sub">프로모션 코드 발급·현황 및 이번 달 노그램 AI 사용량을 관리합니다.</p>
+      <form id="loginForm">
+        <label class="field-label" for="pwInput">관리자 비밀번호</label>
+        <input id="pwInput" type="password" placeholder="비밀번호 입력" autocomplete="current-password" required />
+        <div id="loginErr" class="err hidden"></div>
+        <button id="loginBtn" type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;padding:12px;">
+          로그인
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 메인 대시보드 -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="topbar">
+        <div class="topbar-left">
+          <img src="assets/icon.png" alt="노그램" />
+          <span>노그램 관리자</span>
+        </div>
+        <div class="topbar-right">
+          <input id="monthInput" type="month" />
+          <button id="refreshBtn" class="btn btn-stone btn-sm">새로고침</button>
+          <a href="index.html" target="_blank" class="btn btn-stone btn-sm">홍보 사이트</a>
+          <button id="logoutBtn" class="btn btn-oak btn-sm">로그아웃</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI -->
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">이번 달 AI 사용 기기</div>
+          <div id="kDevices" class="val num">-</div>
+          <div id="kMonthLabel" class="hint">-</div>
+        </div>
+        <div class="kpi">
+          <div class="label">이번 달 노그램 AI 호출</div>
+          <div id="kCalls" class="val num sage">-</div>
+          <div class="hint">무료 사용자 분석 누적</div>
+        </div>
+        <div class="kpi">
+          <div class="label">무료 한도(5회) 도달 기기</div>
+          <div id="kExhausted" class="val num oak">-</div>
+          <div class="hint">노그램 플러스 전환 잠재 유저</div>
+        </div>
+        <div class="kpi">
+          <div class="label">활성 프로모션 기기</div>
+          <div id="kActivePromo" class="val num sage">-</div>
+          <div id="kRedemptions" class="hint">누적 적용 -건</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="codes">프로모션 코드 관리</button>
+        <button class="tab" data-tab="redemptions">프로모션 적용 내역</button>
+        <button class="tab" data-tab="usage">이번 달 AI 사용량</button>
+      </div>
+
+      <!-- Tab 1: 프로모션 코드 -->
+      <section id="tab-codes">
+        <div class="card">
+          <h2>새 프로모션 코드 발급</h2>
+          <form id="createForm" class="create-grid">
+            <div>
+              <label class="field-label" for="cCode">코드명 (영문/숫자 대문자)</label>
+              <div class="code-input-row">
+                <input id="cCode" type="text" placeholder="예: MEMBERS14, BLOG30" required />
+                <button type="button" id="randBtn" class="btn btn-stone btn-sm" style="white-space:nowrap;">랜덤</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="cDays">무료 일수</label>
+              <input id="cDays" type="number" value="30" min="1" max="3650" required />
+            </div>
+            <div>
+              <label class="field-label" for="cMax">최대 인원 (비우면 무제한)</label>
+              <input id="cMax" type="number" placeholder="무제한" min="1" />
+            </div>
+            <div>
+              <label class="field-label" for="cExp">코드 만료일 (선택)</label>
+              <input id="cExp" type="date" />
+            </div>
+            <button type="submit" id="createBtn" class="btn btn-primary" style="height:42px;">코드 생성</button>
+          </form>
+          <div id="createErr" class="err hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>발급된 프로모션 코드 (<span id="codeCount" class="num">0</span>)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>코드 (클릭 시 복사)</th>
+                  <th>제공 기간</th>
+                  <th>사용 현황</th>
+                  <th>코드 만료일</th>
+                  <th>상태</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="codesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 프로모션 적용 내역 -->
+      <section id="tab-redemptions" class="hidden">
+        <div class="card">
+          <h2>최근 프로모션 코드 적용 내역</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>기기 해시</th>
+                  <th>사용 코드</th>
+                  <th>적용 일시</th>
+                  <th>플러스 만료일</th>
+                  <th>상태</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="redemptionsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: AI 사용량 -->
+      <section id="tab-usage" class="hidden">
+        <div class="card">
+          <h2>월별 무료 노그램 AI 사용 기기 (<span id="usageMonth"></span>)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>기기 해시</th>
+                  <th>사용 횟수</th>
+                  <th>마지막 사용</th>
+                  <th>관리 (CS 지원)</th>
+                </tr>
+              </thead>
+              <tbody id="usageTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = "https://tuvgbpwpljvbghxxdnjd.supabase.co/functions/v1/admin-api";
+    const PW_KEY = "nogram_admin_pw";
+
+    const $ = (id) => document.getElementById(id);
+    let adminPw = sessionStorage.getItem(PW_KEY) || "";
+    let currentData = null;
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "제한 없음";
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    async function api(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": adminPw },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      return json;
+    }
+
+    async function loadDashboard() {
+      const month = $("monthInput").value || undefined;
+      const data = await api({ action: "dashboard", month });
+      currentData = data;
+      $("monthInput").value = data.month;
+      $("kMonthLabel").textContent = `${data.month} 기준 (KST)`;
+      $("usageMonth").textContent = data.month;
+      $("kDevices").textContent = data.stats.active_devices_this_month.toLocaleString();
+      $("kCalls").textContent = data.stats.total_ai_calls_this_month.toLocaleString();
+      $("kExhausted").textContent = data.stats.quota_exhausted_devices.toLocaleString();
+      $("kActivePromo").textContent = data.stats.active_promo_devices.toLocaleString();
+      $("kRedemptions").textContent = `누적 적용 ${data.stats.total_redemptions}건`;
+      renderCodes(data.codes || []);
+      renderRedemptions(data.redemptions || []);
+      renderUsage(data.usage || [], data.free_quota || 5);
+    }
+
+    function renderCodes(codes) {
+      $("codeCount").textContent = codes.length;
+      const now = Date.now();
+      const tbody = $("codesTbody");
+      if (!codes.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px;">발급된 프로모션 코드가 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = codes.map((c) => {
+        const expired = c.expires_at && new Date(c.expires_at).getTime() < now;
+        const exhausted = c.max_uses != null && c.used_count >= c.max_uses;
+        let badge = `<span class="badge ok">활성</span>`;
+        if (!c.active) badge = `<span class="badge off">중지됨</span>`;
+        else if (expired) badge = `<span class="badge warn">기간 만료</span>`;
+        else if (exhausted) badge = `<span class="badge warn">인원 소진</span>`;
+
+        const usageTxt = c.max_uses == null ? `${c.used_count}회 / 무제한` : `${c.used_count} / ${c.max_uses}명`;
+        return `
+          <tr>
+            <td><span class="code-pill" data-copy="${esc(c.code)}" title="클릭해서 복사">${esc(c.code)}</span></td>
+            <td class="num">${c.days}일</td>
+            <td class="num">${usageTxt}</td>
+            <td class="num">${fmtDate(c.expires_at)}</td>
+            <td>${badge}</td>
+            <td class="actions">
+              <button class="btn btn-sm ${c.active ? "btn-oak" : "btn-primary"}" data-toggle="${esc(c.code)}" data-next="${!c.active}">
+                ${c.active ? "중지" : "활성화"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderRedemptions(list) {
+      const now = Date.now();
+      const tbody = $("redemptionsTbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px;">아직 프로모션 코드 사용 내역이 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((r) => {
+        const active = new Date(r.pro_until).getTime() > now;
+        return `
+          <tr>
+            <td class="mono" title="${esc(r.device_hash)}">${esc(r.device_hash.slice(0, 12))}…</td>
+            <td><span class="code-pill" data-copy="${esc(r.code)}">${esc(r.code)}</span></td>
+            <td class="num">${fmtDate(r.redeemed_at)}</td>
+            <td class="num">${fmtDate(r.pro_until)}</td>
+            <td>${active ? `<span class="badge ok">적용 중</span>` : `<span class="badge off">만료</span>`}</td>
+            <td class="actions">
+              <button class="btn btn-sm btn-stone" data-extend-hash="${esc(r.device_hash)}" data-extend-code="${esc(r.code)}">+30일</button>
+              ${active ? `<button class="btn btn-sm btn-oak" data-revoke-hash="${esc(r.device_hash)}" data-revoke-code="${esc(r.code)}">회수</button>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderUsage(list, freeQuota) {
+      const tbody = $("usageTbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px;">해당 월의 무료 AI 사용 기록이 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((u) => {
+        const maxed = u.used_count >= freeQuota;
+        return `
+          <tr>
+            <td class="mono" title="${esc(u.device_hash)}">${esc(u.device_hash.slice(0, 12))}…</td>
+            <td class="num">
+              <span class="badge ${maxed ? "warn" : "ok"}">${u.used_count} / ${freeQuota}회</span>
+            </td>
+            <td class="num">${fmtDate(u.updated_at)}</td>
+            <td>
+              <button class="btn btn-sm btn-stone" data-reset-hash="${esc(u.device_hash)}" data-reset-month="${esc(u.month)}">횟수 초기화</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Events
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginErr").classList.add("hidden");
+      $("loginBtn").disabled = true;
+      adminPw = $("pwInput").value.trim();
+      try {
+        await loadDashboard();
+        sessionStorage.setItem(PW_KEY, adminPw);
+        $("loginView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+      } catch (err) {
+        adminPw = "";
+        $("loginErr").textContent = err.message === "unauthorized" ? "비밀번호가 올바르지 않습니다." : `연결 오류: ${err.message}`;
+        $("loginErr").classList.remove("hidden");
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(PW_KEY);
+      adminPw = "";
+      $("pwInput").value = "";
+      $("appView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+    });
+
+    $("refreshBtn").addEventListener("click", () => loadDashboard().then(() => showToast("최신 데이터로 새로고침했습니다.")));
+    $("monthInput").addEventListener("change", () => loadDashboard());
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["codes", "redemptions", "usage"].forEach((t) => $(`tab-${t}`).classList.toggle("hidden", t !== target));
+      });
+    });
+
+    $("randBtn").addEventListener("click", () => {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let s = "";
+      for (let i = 0; i < 8; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      $("cCode").value = s;
+    });
+
+    $("createForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("createErr").classList.add("hidden");
+      $("createBtn").disabled = true;
+      try {
+        const expVal = $("cExp").value;
+        await api({
+          action: "create_code",
+          code: $("cCode").value.trim().toUpperCase(),
+          days: Number($("cDays").value),
+          max_uses: $("cMax").value ? Number($("cMax").value) : null,
+          expires_at: expVal ? `${expVal}T23:59:59+09:00` : null,
+        });
+        $("cCode").value = "";
+        $("cMax").value = "";
+        $("cExp").value = "";
+        await loadDashboard();
+        showToast("새 프로모션 코드가 생성되었습니다.");
+      } catch (err) {
+        $("createErr").textContent = err.message;
+        $("createErr").classList.remove("hidden");
+      } finally {
+        $("createBtn").disabled = false;
+      }
+    });
+
+    document.body.addEventListener("click", async (e) => {
+      const copyEl = e.target.closest("[data-copy]");
+      if (copyEl) {
+        await navigator.clipboard.writeText(copyEl.dataset.copy);
+        showToast(`코드 복사됨: ${copyEl.dataset.copy}`);
+        return;
+      }
+      const toggleEl = e.target.closest("[data-toggle]");
+      if (toggleEl) {
+        toggleEl.disabled = true;
+        try {
+          await api({ action: "toggle_code", code: toggleEl.dataset.toggle, active: toggleEl.dataset.next === "true" });
+          await loadDashboard();
+          showToast("코드 상태를 변경했습니다.");
+        } catch (err) { showToast(`오류: ${err.message}`); }
+        return;
+      }
+      const revokeEl = e.target.closest("[data-revoke-hash]");
+      if (revokeEl) {
+        if (!confirm("이 기기의 프로모션 플러스 혜택을 즉시 만료할까요?")) return;
+        await api({ action: "revoke_redemption", device_hash: revokeEl.dataset.revokeHash, code: revokeEl.dataset.revokeCode });
+        await loadDashboard();
+        showToast("프로모션 혜택을 즉시 회수했습니다.");
+        return;
+      }
+      const extendEl = e.target.closest("[data-extend-hash]");
+      if (extendEl) {
+        await api({ action: "extend_redemption", device_hash: extendEl.dataset.extendHash, code: extendEl.dataset.extendCode, add_days: 30 });
+        await loadDashboard();
+        showToast("프로모션 기간을 30일 연장했습니다.");
+        return;
+      }
+      const resetEl = e.target.closest("[data-reset-hash]");
+      if (resetEl) {
+        if (!confirm("이 기기의 이번 달 무료 AI 사용 횟수를 0으로 초기화할까요?")) return;
+        await api({ action: "reset_quota", device_hash: resetEl.dataset.resetHash, month: resetEl.dataset.resetMonth });
+        await loadDashboard();
+        showToast("이번 달 무료 AI 횟수를 초기화했습니다.");
+      }
+    });
+
+    // Auto-login if session already authenticated
+    if (adminPw) {
+      loadDashboard().then(() => {
+        $("loginView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+      }).catch(() => {
+        sessionStorage.removeItem(PW_KEY);
+        adminPw = "";
+      });
+    }
+  </script>
+</body>
+</html>
