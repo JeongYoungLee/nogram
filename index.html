@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>노그램 (NoGram) — 저울 없는 사진 한 장 AI 식단 기록 & 삼성 헬스 연동</title>
-  <meta name="description" content="한식·외식 사진 한 장으로 노그램 AI 영양 분석. 2~4인 나눔 분할, 삼성 헬스·헬스 커넥트 자동 연동, 로그인 없는 기기 내부 저장." />
-  <meta property="og:title" content="노그램 (NoGram) — 저울 없는 사진 한 장 식단 기록" />
-  <meta property="og:description" content="한식·외식 사진 한 장으로 노그램 AI 영양 분석 & 삼성 헬스 자동 기록." />
+  <meta name="description" content="Snap a photo for NoGram AI calorie & macro tracking. Automatic Samsung Health & Health Connect sync, local-first privacy." />
+  <meta property="og:title" content="NoGram (노그램) — No Kitchen Scale. Just One Photo." />
+  <meta property="og:description" content="AI photo meal logging & automatic Samsung Health / Health Connect sync. Local-first with no login required." />
   <meta property="og:image" content="https://jeongyounglee.github.io/nogram/assets/icon.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <style>
@@ -21,13 +21,12 @@
       --sage-dark: #4B634F;
       --sage-soft: #E5ECE5;
       --oak: #A0714A;
-      --oak-soft: #F4EAE1;
       --radius: 22px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
@@ -45,18 +44,31 @@
     }
     .nav {
       max-width: 1080px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
     .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 2px 8px rgba(31,29,26,0.12); }
     .brand span.sub { font-weight: 500; font-size: 13px; color: var(--muted); margin-left: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .lang-switch {
+      display: inline-flex; background: var(--stone); padding: 3px; border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 7px;
+      cursor: pointer; transition: background .15s, color .15s;
+    }
+    .lang-btn.active { background: var(--surface); color: var(--sage-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 20px; border-radius: 14px; font-weight: 600; font-size: 14px;
       transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-      cursor: pointer; border: none;
+      cursor: pointer; border: none; white-space: nowrap;
     }
     .btn-primary { background: var(--sage); color: #fff; box-shadow: 0 6px 18px rgba(102,128,106,0.24); }
     .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
@@ -80,19 +92,17 @@
     }
     .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
     .hero h1 {
-      font-size: clamp(32px, 5vw, 48px); line-height: 1.22; letter-spacing: -1.1px;
+      font-size: clamp(32px, 5vw, 48px); line-height: 1.2; letter-spacing: -1.1px;
       font-weight: 800; margin-bottom: 18px;
     }
-    .hero p.lead { font-size: 17px; color: var(--muted); max-width: 500px; margin-bottom: 28px; }
+    .hero p.lead { font-size: 17px; color: var(--muted); max-width: 510px; margin-bottom: 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted); }
     .hero-badges span {
       background: var(--surface); border: 1px solid var(--line);
       padding: 6px 12px; border-radius: 999px;
     }
-    .hero-visual {
-      display: flex; justify-content: center; gap: 16px; position: relative;
-    }
+    .hero-visual { display: flex; justify-content: center; gap: 16px; position: relative; }
     .hero-phone {
       width: 220px; border-radius: 26px; overflow: hidden;
       box-shadow: 0 24px 54px rgba(31, 29, 26, 0.16);
@@ -124,9 +134,7 @@
     .card p { font-size: 14.5px; color: var(--muted); }
 
     /* Screenshot Strip */
-    .gallery-wrap {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    }
+    .gallery-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .shot-card {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 22px; overflow: hidden;
@@ -189,6 +197,7 @@
       .hero-phone { width: 44%; max-width: 190px; }
       .grid-4, .gallery-wrap, .privacy-box, .pricing-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .nav .btn-primary { padding: 9px 13px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -197,19 +206,25 @@
   <header>
     <div class="nav">
       <a class="brand" href="#">
-        <img src="assets/icon.png" alt="노그램 아이콘" />
-        <span>노그램</span><span class="sub">NoGram</span>
+        <img src="assets/icon.png" alt="NoGram Icon" />
+        <span data-i18n="brand_main">노그램</span><span class="sub" data-i18n="brand_sub">NoGram</span>
       </a>
       <nav class="nav-links">
-        <a href="#features">주요 기능</a>
-        <a href="#screens">앱 미리보기</a>
-        <a href="#privacy">로컬 저장</a>
-        <a href="#pricing">요금제</a>
-        <a href="privacy.html">개인정보처리방침</a>
+        <a href="#features" data-i18n="nav_features">주요 기능</a>
+        <a href="#screens" data-i18n="nav_screens">앱 미리보기</a>
+        <a href="#privacy" data-i18n="nav_privacy">로컬 저장</a>
+        <a href="#pricing" data-i18n="nav_pricing">요금제</a>
+        <a href="privacy.html" data-i18n="nav_policy">개인정보처리방침</a>
       </nav>
-      <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener">
-        Google Play 받기
-      </a>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="ko">KR</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener" data-i18n="nav_cta">
+          Google Play 받기
+        </a>
+      </div>
     </div>
   </header>
 
@@ -217,30 +232,30 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="pill"><span class="dot"></span>Android · 삼성 헬스 · 헬스 커넥트 자동 연동</div>
-        <h1>저울 없이,<br />사진 한 장 식단 기록</h1>
-        <p class="lead">
+        <div class="pill"><span class="dot"></span><span data-i18n="hero_pill">Android · 삼성 헬스 · 헬스 커넥트 자동 연동</span></div>
+        <h1 data-i18n-html="hero_title">저울 없이,<br />사진 한 장 식단 기록</h1>
+        <p class="lead" data-i18n-html="hero_lead">
           반찬 많은 한식부터 지인들과 나눠 먹는 외식까지.<br />
           사진만 찍으면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석하고
           <strong>삼성 헬스</strong> 음식 탭까지 한 번에 기록해 드립니다.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener" data-i18n="hero_cta1">
             Google Play에서 설치하기
           </a>
-          <a class="btn btn-secondary" href="#screens">화면 미리보기</a>
+          <a class="btn btn-secondary" href="#screens" data-i18n="hero_cta2">화면 미리보기</a>
         </div>
         <div class="hero-badges">
-          <span>회원가입 없음</span>
-          <span>사진 최대 4장 분석</span>
-          <span>삼성 헬스 6끼니 연동</span>
-          <span>14일 적응형 리포트</span>
+          <span data-i18n="badge_1">회원가입 없음</span>
+          <span data-i18n="badge_2">사진 최대 4장 분석</span>
+          <span data-i18n="badge_3">삼성 헬스 6끼니 연동</span>
+          <span data-i18n="badge_4">14일 적응형 리포트</span>
         </div>
       </div>
 
       <div class="hero-visual">
-        <div class="hero-phone"><img src="assets/02_korean_ai_scale.jpg" alt="한식 상차림 노그램 AI 분석" /></div>
-        <div class="hero-phone offset"><img src="assets/03_samsung_health_sync.jpg" alt="삼성 헬스 음식 탭 자동 기록" /></div>
+        <div class="hero-phone"><img src="assets/02_korean_ai_scale.jpg" alt="NoGram AI Meal Detection" /></div>
+        <div class="hero-phone offset"><img src="assets/03_samsung_health_sync.jpg" alt="Samsung Health Auto Sync" /></div>
       </div>
     </section>
 
@@ -248,29 +263,29 @@
     <section id="features">
       <div class="sec-head">
         <div class="eyebrow">WHY NOGRAM</div>
-        <h2>한국 식탁에 딱 맞춘 4가지 기능</h2>
-        <p>번거로운 검색과 그램(g) 입력을 덜어내고, 매일 꾸준히 남길 수 있게 설계했습니다.</p>
+        <h2 data-i18n="feat_heading">한국 식탁에 딱 맞춘 4가지 기능</h2>
+        <p data-i18n="feat_sub">번거로운 검색과 그램(g) 입력을 덜어내고, 매일 꾸준히 남길 수 있게 설계했습니다.</p>
       </div>
       <div class="grid-4">
         <div class="card">
           <div class="card-icon">📸</div>
-          <h3>한식·외식 사진 최대 4장 한 번에</h3>
-          <p>공깃밥, 김칫국, 제육볶음, 반찬 여러 접시도 노그램 AI가 메뉴별로 자동 분리합니다. 먹은 음식만 골라 저울 위로 올리세요.</p>
+          <h3 data-i18n="f1_t">한식·외식 사진 최대 4장 한 번에</h3>
+          <p data-i18n="f1_p">공깃밥, 김칫국, 제육볶음, 반찬 여러 접시도 노그램 AI가 메뉴별로 자동 분리합니다. 먹은 음식만 골라 저울 위로 올리세요.</p>
         </div>
         <div class="card">
           <div class="card-icon">🥗</div>
-          <h3>2~4인 나눔 & 음식별 먹은 양 비율</h3>
-          <p>함께 나눠 먹은 삼겹살·파스타는 인원 슬라이더로 내 몫만 계산하고, 음식 카드마다 ×0.3부터 ×2까지 먹은 비율을 세밀하게 조절할 수 있어요.</p>
+          <h3 data-i18n="f2_t">2~4인 나눔 & 음식별 먹은 양 비율</h3>
+          <p data-i18n="f2_p">함께 나눠 먹은 삼겹살·파스타는 인원 슬라이더로 내 몫만 계산하고, 음식 카드마다 ×0.3부터 ×2까지 먹은 비율을 세밀하게 조절할 수 있어요.</p>
         </div>
         <div class="card">
           <div class="card-icon">💚</div>
-          <h3>삼성 헬스 · 헬스 커넥트 자동 동기화</h3>
-          <p>저장 한 번이면 아침·점심·저녁·간식 6끼니 기준에 맞춰 삼성 헬스 음식 탭에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.</p>
+          <h3 data-i18n="f3_t">삼성 헬스 · 헬스 커넥트 자동 동기화</h3>
+          <p data-i18n="f3_p">저장 한 번이면 아침·점심·저녁·간식 6끼니 기준에 맞춰 삼성 헬스 음식 탭에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.</p>
         </div>
         <div class="card">
           <div class="card-icon">📈</div>
-          <h3>14일 적응형 리포트 & 커스텀 중량계</h3>
-          <p>최근 14일 체중 변화와 섭취량을 바탕으로 내 몸의 진짜 하루 소비 칼로리를 계산하고, 취향에 맞는 중량계 색상으로 꾸밀 수 있습니다.</p>
+          <h3 data-i18n="f4_t">14일 적응형 리포트 & 커스텀 중량계</h3>
+          <p data-i18n="f4_p">최근 14일 체중 변화와 섭취량을 바탕으로 내 몸의 진짜 하루 소비 칼로리를 계산하고, 취향에 맞는 중량계 색상으로 꾸밀 수 있습니다.</p>
         </div>
       </div>
     </section>
@@ -279,16 +294,16 @@
     <section id="screens">
       <div class="sec-head">
         <div class="eyebrow">APP PREVIEW</div>
-        <h2>눈이 편안한 모던 키친 디자인</h2>
-        <p>복잡한 숫자 표 대신 따뜻한 크림·세이지 톤으로 매일 열어보고 싶은 식단 기록 화면을 만들었습니다.</p>
+        <h2 data-i18n="scr_heading">눈이 편안한 모던 키친 디자인</h2>
+        <p data-i18n="scr_sub">복잡한 숫자 표 대신 따뜻한 크림·세이지 톤으로 매일 열어보고 싶은 식단 기록 화면을 만들었습니다.</p>
       </div>
       <div class="gallery-wrap">
-        <div class="shot-card"><img src="assets/01_home.jpg" alt="노그램 홈 화면" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/02_korean_ai_scale.jpg" alt="한식 상차림 분석" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/03_samsung_health_sync.jpg" alt="삼성 헬스 자동 기록" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/05_split_sync.jpg" alt="외식 나눔 보정" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/06_history.jpg" alt="월별 식단 기록 캘린더" loading="lazy" /></div>
-        <div class="shot-card"><img src="assets/07_report.jpg" alt="14일 적응형 리포트" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/01_home.jpg" alt="NoGram Home" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/02_korean_ai_scale.jpg" alt="NoGram AI Analysis" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/03_samsung_health_sync.jpg" alt="Samsung Health Sync" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/05_split_sync.jpg" alt="Shared Meal Split" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/06_history.jpg" alt="Meal Calendar" loading="lazy" /></div>
+        <div class="shot-card"><img src="assets/07_report.jpg" alt="14-Day Adaptive Report" loading="lazy" /></div>
       </div>
     </section>
 
@@ -297,17 +312,17 @@
       <div class="privacy-box">
         <div>
           <div class="pill" style="margin-bottom:14px;"><span class="dot"></span>Local-First Privacy</div>
-          <h3>회원가입 없이,<br />내 식단과 사진은 내 폰에만</h3>
-          <p>
+          <h3 data-i18n-html="priv_title">회원가입 없이,<br />내 식단과 사진은 내 폰에만</h3>
+          <p data-i18n="priv_desc">
             로그인이나 계정 생성 없이 설치 즉시 바로 기록을 시작할 수 있습니다.
             모든 식사 기록, 사진, 신체 목표, 헬스 데이터는 노그램 서버가 아닌 사용자 기기 내부에만 안전하게 보관됩니다.
           </p>
         </div>
         <ul class="privacy-list">
-          <li>회원가입 · 로그인 절차 없음</li>
-          <li>식사 사진 · 기록 외부 서버 보관 0건</li>
-          <li>광고 · 제3자 건강 데이터 판매 없음</li>
-          <li>Google Health Connect 제한적 사용 준수</li>
+          <li data-i18n="priv_1">회원가입 · 로그인 절차 없음</li>
+          <li data-i18n="priv_2">식사 사진 · 기록 외부 서버 보관 0건</li>
+          <li data-i18n="priv_3">광고 · 제3자 건강 데이터 판매 없음</li>
+          <li data-i18n="priv_4">Google Health Connect 제한적 사용 준수</li>
         </ul>
       </div>
     </section>
@@ -316,35 +331,35 @@
     <section id="pricing">
       <div class="sec-head">
         <div class="eyebrow">PRICING</div>
-        <h2>부담 없이 무료로 시작하세요</h2>
-        <p>기본 식단 기록과 삼성 헬스 연동은 평생 무료이며, 노그램 AI를 매일 쓰실 때만 플러스를 선택하시면 됩니다.</p>
+        <h2 data-i18n="price_heading">부담 없이 무료로 시작하세요</h2>
+        <p data-i18n="price_sub">기본 식단 기록과 삼성 헬스 연동은 평생 무료이며, 노그램 AI를 매일 쓰실 때만 플러스를 선택하시면 됩니다.</p>
       </div>
       <div class="pricing-grid">
         <div class="plan">
-          <h3>무료</h3>
-          <div class="price">0원 <span>/ 평생</span></div>
-          <div class="sub">로그인 없이 바로 사용</div>
+          <h3 data-i18n="p_free_title">무료</h3>
+          <div class="price" data-i18n-html="p_free_price">0원 <span>/ 평생</span></div>
+          <div class="sub" data-i18n="p_free_sub">로그인 없이 바로 사용</div>
           <ul>
-            <li>월 5회 노그램 AI 사진·음성·텍스트 분석</li>
-            <li>무제한 식단 직접 입력 및 날짜·6끼니 선택</li>
-            <li>삼성 헬스 · 헬스 커넥트 양방향 동기화</li>
-            <li>14일 적응형 하루 소비 칼로리 리포트</li>
-            <li>중량계 색상 5종 + 커스텀 색상 변경</li>
+            <li data-i18n="p_free_1">월 5회 노그램 AI 사진·음성·텍스트 분석</li>
+            <li data-i18n="p_free_2">무제한 식단 직접 입력 및 날짜·6끼니 선택</li>
+            <li data-i18n="p_free_3">삼성 헬스 · 헬스 커넥트 양방향 동기화</li>
+            <li data-i18n="p_free_4">14일 적응형 하루 소비 칼로리 리포트</li>
+            <li data-i18n="p_free_5">중량계 색상 5종 + 커스텀 색상 변경</li>
           </ul>
-          <a class="btn btn-secondary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener">무료로 시작하기</a>
+          <a class="btn btn-secondary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener" data-i18n="p_free_cta">무료로 시작하기</a>
         </div>
         <div class="plan featured">
-          <div class="badge">45% 절약</div>
-          <h3>노그램 플러스</h3>
-          <div class="price">39,000원 <span>/ 연 (월 3,250원)</span></div>
-          <div class="sub">월간 플랜 5,900원/월도 선택 가능</div>
+          <div class="badge" data-i18n="p_plus_badge">45% 절약</div>
+          <h3 data-i18n="p_plus_title">노그램 플러스</h3>
+          <div class="price" data-i18n-html="p_plus_price">39,000원 <span>/ 연 (월 3,250원)</span></div>
+          <div class="sub" data-i18n="p_plus_sub">월간 플랜 5,900원/월도 선택 가능</div>
           <ul>
-            <li>사진 · 음성 · 텍스트 노그램 AI 분석 무제한</li>
-            <li>14일 적응형 외식 보정 계수 자동 반영</li>
-            <li>모든 지난 식단 1탭 다시 기록 무제한</li>
-            <li>프로모션 코드 입력 시 1달 무료 체험 지원</li>
+            <li data-i18n="p_plus_1">사진 · 음성 · 텍스트 노그램 AI 분석 무제한</li>
+            <li data-i18n="p_plus_2">14일 적응형 외식 보정 계수 자동 반영</li>
+            <li data-i18n="p_plus_3">모든 지난 식단 1탭 다시 기록 무제한</li>
+            <li data-i18n="p_plus_4">프로모션 코드 입력 시 1달 무료 체험 지원</li>
           </ul>
-          <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener">앱에서 자세히 보기</a>
+          <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener" data-i18n="p_plus_cta">앱에서 자세히 보기</a>
         </div>
       </div>
     </section>
@@ -352,13 +367,129 @@
 
   <footer>
     <div class="container foot">
-      <div>© 2026 노그램 (NoGram). All rights reserved.</div>
+      <div data-i18n="foot_copy">© 2026 노그램 (NoGram). All rights reserved.</div>
       <div class="foot-links">
-        <a href="privacy.html">개인정보처리방침</a>
-        <a href="mailto:eejyng94@gmail.com">문의: eejyng94@gmail.com</a>
+        <a href="privacy.html" data-i18n="nav_policy">개인정보처리방침</a>
+        <a href="mailto:eejyng94@gmail.com" data-i18n="foot_contact">문의: eejyng94@gmail.com</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    const DICT = {
+      ko: {
+        _title: "노그램 (NoGram) — 저울 없는 사진 한 장 AI 식단 기록 & 삼성 헬스 연동",
+        brand_main: "노그램", brand_sub: "NoGram",
+        nav_features: "주요 기능", nav_screens: "앱 미리보기", nav_privacy: "로컬 저장",
+        nav_pricing: "요금제", nav_policy: "개인정보처리방침", nav_cta: "Google Play 받기",
+        hero_pill: "Android · 삼성 헬스 · 헬스 커넥트 자동 연동",
+        hero_title: "저울 없이,<br />사진 한 장 식단 기록",
+        hero_lead: "반찬 많은 한식부터 지인들과 나눠 먹는 외식까지.<br />사진만 찍으면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석하고 <strong>삼성 헬스</strong> 음식 탭까지 한 번에 기록해 드립니다.",
+        hero_cta1: "Google Play에서 설치하기", hero_cta2: "화면 미리보기",
+        badge_1: "회원가입 없음", badge_2: "사진 최대 4장 분석", badge_3: "삼성 헬스 6끼니 연동", badge_4: "14일 적응형 리포트",
+        feat_heading: "한국 식탁에 딱 맞춘 4가지 기능",
+        feat_sub: "번거로운 검색과 그램(g) 입력을 덜어내고, 매일 꾸준히 남길 수 있게 설계했습니다.",
+        f1_t: "한식·외식 사진 최대 4장 한 번에",
+        f1_p: "공깃밥, 김칫국, 제육볶음, 반찬 여러 접시도 노그램 AI가 메뉴별로 자동 분리합니다. 먹은 음식만 골라 저울 위로 올리세요.",
+        f2_t: "2~4인 나눔 & 음식별 먹은 양 비율",
+        f2_p: "함께 나눠 먹은 삼겹살·파스타는 인원 슬라이더로 내 몫만 계산하고, 음식 카드마다 ×0.3부터 ×2까지 먹은 비율을 세밀하게 조절할 수 있어요.",
+        f3_t: "삼성 헬스 · 헬스 커넥트 자동 동기화",
+        f3_p: "저장 한 번이면 아침·점심·저녁·간식 6끼니 기준에 맞춰 삼성 헬스 음식 탭에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.",
+        f4_t: "14일 적응형 리포트 & 커스텀 중량계",
+        f4_p: "최근 14일 체중 변화와 섭취량을 바탕으로 내 몸의 진짜 하루 소비 칼로리를 계산하고, 취향에 맞는 중량계 색상으로 꾸밀 수 있습니다.",
+        scr_heading: "눈이 편안한 모던 키친 디자인",
+        scr_sub: "복잡한 숫자 표 대신 따뜻한 크림·세이지 톤으로 매일 열어보고 싶은 식단 기록 화면을 만들었습니다.",
+        priv_title: "회원가입 없이,<br />내 식단과 사진은 내 폰에만",
+        priv_desc: "로그인이나 계정 생성 없이 설치 즉시 바로 기록을 시작할 수 있습니다. 모든 식사 기록, 사진, 신체 목표, 헬스 데이터는 노그램 서버가 아닌 사용자 기기 내부에만 안전하게 보관됩니다.",
+        priv_1: "회원가입 · 로그인 절차 없음", priv_2: "식사 사진 · 기록 외부 서버 보관 0건",
+        priv_3: "광고 · 제3자 건강 데이터 판매 없음", priv_4: "Google Health Connect 제한적 사용 준수",
+        price_heading: "부담 없이 무료로 시작하세요",
+        price_sub: "기본 식단 기록과 삼성 헬스 연동은 평생 무료이며, 노그램 AI를 매일 쓰실 때만 플러스를 선택하시면 됩니다.",
+        p_free_title: "무료", p_free_price: "0원 <span>/ 평생</span>", p_free_sub: "로그인 없이 바로 사용",
+        p_free_1: "월 5회 노그램 AI 사진·음성·텍스트 분석", p_free_2: "무제한 식단 직접 입력 및 날짜·6끼니 선택",
+        p_free_3: "삼성 헬스 · 헬스 커넥트 양방향 동기화", p_free_4: "14일 적응형 하루 소비 칼로리 리포트",
+        p_free_5: "중량계 색상 5종 + 커스텀 색상 변경", p_free_cta: "무료로 시작하기",
+        p_plus_badge: "45% 절약", p_plus_title: "노그램 플러스",
+        p_plus_price: "39,000원 <span>/ 연 (월 3,250원)</span>", p_plus_sub: "월간 플랜 5,900원/월도 선택 가능",
+        p_plus_1: "사진 · 음성 · 텍스트 노그램 AI 분석 무제한", p_plus_2: "14일 적응형 외식 보정 계수 자동 반영",
+        p_plus_3: "모든 지난 식단 1탭 다시 기록 무제한", p_plus_4: "프로모션 코드 입력 시 1달 무료 체험 지원",
+        p_plus_cta: "앱에서 자세히 보기",
+        foot_copy: "© 2026 노그램 (NoGram). All rights reserved.", foot_contact: "문의: eejyng94@gmail.com",
+      },
+      en: {
+        _title: "NoGram — No Kitchen Scale. Just One Photo. AI Meal Logger & Samsung Health Sync",
+        brand_main: "NoGram", brand_sub: "",
+        nav_features: "Features", nav_screens: "Preview", nav_privacy: "Privacy",
+        nav_pricing: "Pricing", nav_policy: "Privacy Policy", nav_cta: "Get on Google Play",
+        hero_pill: "Android · Samsung Health & Health Connect Sync",
+        hero_title: "No Kitchen Scale.<br />Just One Photo.",
+        hero_lead: "From everyday home-cooked plates to shared restaurant meals.<br />Snap a photo and let <strong>NoGram AI</strong> estimate calories &amp; macros—then auto-sync straight to <strong>Samsung Health</strong>.",
+        hero_cta1: "Download on Google Play", hero_cta2: "See App Preview",
+        badge_1: "No Login Required", badge_2: "Up to 4 Photos at Once", badge_3: "Samsung Health 6 Slots", badge_4: "14-Day Adaptive TDEE",
+        feat_heading: "4 Features Built for Real-World Meals",
+        feat_sub: "Skip tedious food searches and gram weighing. Log every meal effortlessly and stay consistent.",
+        f1_t: "Snap Up to 4 Meal Photos at Once",
+        f1_p: "NoGram AI detects each dish, side, and drink separately. Drag only what you actually ate onto the digital scale.",
+        f2_t: "Shared Meals & Per-Dish Portion Ratios",
+        f2_p: "Split group meals with a simple slider (2–5+ people) and fine-tune each dish from ×0.3 to ×2 with one tap.",
+        f3_t: "Automatic Samsung Health & Health Connect Sync",
+        f3_p: "Save once and sync across all 6 meal slots (Breakfast, AM Snack, Lunch, PM Snack, Dinner, Late Snack). Edits and deletes sync too.",
+        f4_t: "14-Day Adaptive Report & Bespoke Scale",
+        f4_p: "Estimate your true daily calorie expenditure from 14-day weight & intake trends, and customize your kitchen scale to any color.",
+        scr_heading: "Calm Modern Kitchen Aesthetic",
+        scr_sub: "Warm cream and sage tones designed to make daily nutrition tracking feel effortless instead of clinical.",
+        priv_title: "No Account Needed.<br />Your Meals Stay on Your Phone.",
+        priv_desc: "Start logging the moment you open the app—no sign-up or login required. All meal logs, photos, body goals, and health data stay strictly on your device.",
+        priv_1: "Zero account or login required", priv_2: "Zero meal photos or logs stored on cloud servers",
+        priv_3: "No ads and never sells health data", priv_4: "Google Health Connect Limited Use compliant",
+        price_heading: "Start Free, Upgrade Anytime",
+        price_sub: "Core logging and Samsung Health sync are free forever. Upgrade to NoGram Plus for unlimited AI analysis.",
+        p_free_title: "Free", p_free_price: "$0 <span>/ forever</span>", p_free_sub: "No sign-up required",
+        p_free_1: "5 NoGram AI photo, voice & text analyses / month", p_free_2: "Unlimited manual entry with date & 6 meal slots",
+        p_free_3: "Two-way Samsung Health & Health Connect sync", p_free_4: "14-day adaptive daily calorie expenditure report",
+        p_free_5: "5 curated scale finishes + custom color picker", p_free_cta: "Start Free",
+        p_plus_badge: "Save 42%", p_plus_title: "NoGram Plus",
+        p_plus_price: "$34.99 <span>/ yr ($2.92/mo)</span>", p_plus_sub: "Or $4.99/month flexible plan",
+        p_plus_1: "Unlimited NoGram AI photo, voice & text logging", p_plus_2: "Automatic 14-day dining-out calibration factor",
+        p_plus_3: "Unlimited 1-tap recent meal repeats", p_plus_4: "Supports 30-day free trial promo codes",
+        p_plus_cta: "Learn More in App",
+        foot_copy: "© 2026 NoGram. All rights reserved.", foot_contact: "Contact: eejyng94@gmail.com",
+      }
+    };
+
+    function detectLang() {
+      const qs = new URLSearchParams(location.search).get("lang");
+      if (qs === "ko" || qs === "en") return qs;
+      const saved = localStorage.getItem("nogram_site_lang");
+      if (saved === "ko" || saved === "en") return saved;
+      const navLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+      return navLang.toLowerCase().startsWith("ko") ? "ko" : "en";
+    }
+
+    function applyLang(lang, persist = false) {
+      const t = DICT[lang] || DICT.en;
+      document.documentElement.lang = lang;
+      document.title = t._title;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (k in t) el.textContent = t[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.dataset.i18nHtml;
+        if (k in t) el.innerHTML = t[k];
+      });
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setLang === lang);
+      });
+      if (persist) localStorage.setItem("nogram_site_lang", lang);
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.setLang, true));
+    });
+
+    applyLang(detectLang(), false);
+  </script>
 
 </body>
 </html>
