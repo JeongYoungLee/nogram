@@ -84,7 +84,7 @@
     .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
 
     /* KPI Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 18px; padding: 18px 20px;
@@ -97,7 +97,7 @@
 
     /* Tabs */
     .tabs {
-      display: inline-flex; gap: 6px; background: var(--stone);
+      display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--stone);
       padding: 4px; border-radius: 14px; margin-bottom: 18px;
     }
     .tab {
@@ -203,12 +203,27 @@
       <!-- KPI -->
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="label">이번 달 AI 사용 기기</div>
+          <div class="label">유료 노그램 플러스 (프로모션 제외)</div>
+          <div id="kPaidPlus" class="val num sage">-</div>
+          <div class="hint">스토어 실결제 활성 구독자</div>
+        </div>
+        <div class="kpi">
+          <div class="label">활성 프로모션 기기</div>
+          <div id="kActivePromo" class="val num sage">-</div>
+          <div id="kRedemptions" class="hint">누적 적용 -건</div>
+        </div>
+        <div class="kpi">
+          <div class="label">이번 달 AI 토큰 · 예상 비용</div>
+          <div id="kEstCost" class="val num oak">-</div>
+          <div id="kTokenHint" class="hint">실측 토큰 - · -회 호출</div>
+        </div>
+        <div class="kpi">
+          <div class="label">이번 달 무료 AI 사용 기기</div>
           <div id="kDevices" class="val num">-</div>
           <div id="kMonthLabel" class="hint">-</div>
         </div>
         <div class="kpi">
-          <div class="label">이번 달 노그램 AI 호출</div>
+          <div class="label">이번 달 무료 AI 호출</div>
           <div id="kCalls" class="val num sage">-</div>
           <div class="hint">무료 사용자 분석 누적</div>
         </div>
@@ -217,11 +232,6 @@
           <div id="kExhausted" class="val num oak">-</div>
           <div class="hint">노그램 플러스 전환 잠재 유저</div>
         </div>
-        <div class="kpi">
-          <div class="label">활성 프로모션 기기</div>
-          <div id="kActivePromo" class="val num sage">-</div>
-          <div id="kRedemptions" class="hint">누적 적용 -건</div>
-        </div>
       </div>
 
       <!-- Tabs -->
@@ -229,6 +239,7 @@
         <button class="tab active" data-tab="codes">프로모션 코드 관리 (<span id="tabCodesCount" class="num">0</span>)</button>
         <button class="tab" data-tab="redemptions">프로모션 적용 내역 (<span id="tabRedemptionsCount" class="num">0</span>)</button>
         <button class="tab" data-tab="usage">이번 달 AI 사용량 (<span id="tabUsageCount" class="num">0</span>)</button>
+        <button class="tab" data-tab="billing">토큰 비용 · 유료 플러스 (<span id="tabPaidCount" class="num">0</span>)</button>
       </div>
 
       <!-- Tab 1: 프로모션 코드 -->
@@ -321,6 +332,49 @@
           </div>
         </div>
       </section>
+
+      <!-- Tab 4: 토큰 비용 · 유료 플러스 -->
+      <section id="tab-billing" class="hidden">
+        <div class="card">
+          <h2>월별 AI 토큰 사용량 &amp; 예상 비용 · <span id="tokenMonth"></span> (<span id="tokenCallsTotal" class="num">0</span>회 · <span id="tokenTotalCount" class="num">0</span> 토큰)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>모델</th>
+                  <th>분석 호출 수</th>
+                  <th>입력 토큰</th>
+                  <th>출력 토큰</th>
+                  <th>총 토큰</th>
+                  <th>예상 비용 (USD / KRW)</th>
+                  <th>최근 갱신</th>
+                </tr>
+              </thead>
+              <tbody id="tokensTbody"></tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:12px;">
+            * 무료·프로모션·유료 사용자의 모든 Gemini 분석 호출이 실시간 누적됩니다. 예상 비용은 Gemini Flash 보수적 기준(입력 $0.30 / 출력 $2.50 per 1M 토큰 · 환율 1,400원)으로 산출됩니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>유료 노그램 플러스 사용자 (<span id="paidPlusCount" class="num">0</span>명 · 프로모션 제외)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>기기 해시</th>
+                  <th>구독 상태</th>
+                  <th>최초 확인일</th>
+                  <th>최근 활동일</th>
+                </tr>
+              </thead>
+              <tbody id="paidTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -371,14 +425,26 @@
       $("monthInput").value = data.month;
       $("kMonthLabel").textContent = `${data.month} 기준 (KST)`;
       $("usageMonth").textContent = data.month;
-      $("kDevices").textContent = data.stats.active_devices_this_month.toLocaleString();
-      $("kCalls").textContent = data.stats.total_ai_calls_this_month.toLocaleString();
-      $("kExhausted").textContent = data.stats.quota_exhausted_devices.toLocaleString();
-      $("kActivePromo").textContent = data.stats.active_promo_devices.toLocaleString();
-      $("kRedemptions").textContent = `누적 적용 ${data.stats.total_redemptions}건`;
+      $("tokenMonth").textContent = data.month;
+      $("kDevices").textContent = `${data.stats.active_devices_this_month.toLocaleString()}대`;
+      $("kCalls").textContent = `${data.stats.total_ai_calls_this_month.toLocaleString()}회`;
+      $("kExhausted").textContent = `${data.stats.quota_exhausted_devices.toLocaleString()}대`;
+      $("kActivePromo").textContent = `${data.stats.active_promo_devices.toLocaleString()}명`;
+      $("kRedemptions").textContent = `누적 적용 ${data.stats.total_redemptions.toLocaleString()}건`;
+      const paidCnt = Number(data.stats.paid_plus_users ?? 0);
+      $("kPaidPlus").textContent = `${paidCnt.toLocaleString()}명`;
+      $("tabPaidCount").textContent = paidCnt.toLocaleString();
+      const estKrw = Number(data.stats.estimated_cost_krw ?? 0);
+      const estUsd = Number(data.stats.estimated_cost_usd ?? 0);
+      const totalTok = Number(data.stats.total_tokens_this_month ?? 0);
+      const tokCalls = Number(data.stats.token_calls_this_month ?? 0);
+      $("kEstCost").textContent = `₩${estKrw.toLocaleString()}`;
+      $("kTokenHint").textContent = `$${estUsd.toFixed(4)} · ${totalTok.toLocaleString()} 토큰 (${tokCalls.toLocaleString()}회)`;
       renderCodes(data.codes || []);
       renderRedemptions(data.redemptions || []);
       renderUsage(data.usage || [], data.free_quota || 5);
+      renderTokens(data.token_breakdown || [], tokCalls, totalTok);
+      renderPaidPlus(data.paid_plus_users || []);
     }
 
     function renderCodes(codes) {
@@ -472,6 +538,44 @@
       }).join("");
     }
 
+    function renderTokens(rows, totalCalls, totalTokens) {
+      $("tokenCallsTotal").textContent = Number(totalCalls || 0).toLocaleString();
+      $("tokenTotalCount").textContent = Number(totalTokens || 0).toLocaleString();
+      const tbody = $("tokensTbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">아직 집계된 토큰 사용 기록이 없습니다. (분석 요청 시 자동 누적됩니다)</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td class="mono">${esc(r.model)}</td>
+          <td class="num">${Number(r.calls).toLocaleString()}회</td>
+          <td class="num">${Number(r.prompt_tokens).toLocaleString()}</td>
+          <td class="num">${Number(r.output_tokens).toLocaleString()}</td>
+          <td class="num"><strong>${Number(r.total_tokens).toLocaleString()}</strong></td>
+          <td class="num"><strong>$${Number(r.cost_usd).toFixed(4)}</strong> <span style="color:var(--muted);">(약 ₩${Number(r.cost_krw).toLocaleString()})</span></td>
+          <td class="num">${fmtDate(r.updated_at)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPaidPlus(list) {
+      $("paidPlusCount").textContent = list.length.toLocaleString();
+      const tbody = $("paidTbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px;">프로모션을 제외한 스토어 유료 구독 사용자가 아직 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((p) => `
+        <tr>
+          <td class="mono" title="${esc(p.device_hash)}">${esc(p.device_hash.slice(0, 12))}…</td>
+          <td><span class="badge ok">유료 노그램 플러스</span></td>
+          <td class="num">${fmtDate(p.first_seen_at)}</td>
+          <td class="num">${fmtDate(p.last_seen_at)}</td>
+        </tr>
+      `).join("");
+    }
+
     // Events
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -508,7 +612,7 @@
         document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.dataset.tab;
-        ["codes", "redemptions", "usage"].forEach((t) => $(`tab-${t}`).classList.toggle("hidden", t !== target));
+        ["codes", "redemptions", "usage", "billing"].forEach((t) => $(`tab-${t}`).classList.toggle("hidden", t !== target));
       });
     });
 
