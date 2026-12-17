@@ -144,6 +144,36 @@
     .shot-card:hover { transform: translateY(-4px); }
     .shot-card img { width: 100%; display: block; }
 
+    /* Comparison */
+    .compare-wrap {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 26px; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(31, 29, 26, 0.05);
+    }
+    .compare-head {
+      display: grid; grid-template-columns: 1fr 1.15fr 1.35fr;
+      background: var(--stone); border-bottom: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--muted);
+    }
+    .compare-head > div { padding: 15px 22px; }
+    .compare-head > div.hi { background: var(--sage); color: #fff; }
+    .compare-row {
+      display: grid; grid-template-columns: 1fr 1.15fr 1.35fr;
+      border-bottom: 1px solid var(--line); font-size: 14.5px;
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row > div { padding: 18px 22px; display: flex; align-items: center; gap: 10px; }
+    .compare-row .topic { font-weight: 700; color: var(--ink); }
+    .compare-row .other { color: var(--muted); }
+    .compare-row .nogram {
+      background: #F3F7F3; color: var(--ink); font-weight: 600;
+    }
+    .compare-row .nogram::before {
+      content: "✓"; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--sage); color: #fff; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
     /* Privacy Banner */
     .privacy-box {
       background: var(--surface); border: 1px solid var(--line);
@@ -196,6 +226,11 @@
       .hero-actions, .hero-badges { justify-content: center; }
       .hero-phone { width: 44%; max-width: 190px; }
       .grid-4, .gallery-wrap, .privacy-box, .pricing-grid { grid-template-columns: 1fr; }
+      .compare-head { display: none; }
+      .compare-row { grid-template-columns: 1fr; padding: 14px 0; }
+      .compare-row > div { padding: 6px 18px; }
+      .compare-row .other { font-size: 13.5px; }
+      .compare-row .nogram { margin: 6px 14px 4px; border-radius: 12px; padding: 11px 14px; }
       .nav-links { display: none; }
       .nav .btn-primary { padding: 9px 13px; font-size: 12.5px; }
     }
@@ -210,6 +245,7 @@
         <span data-i18n="brand_main">노그램</span><span class="sub" data-i18n="brand_sub">NoGram</span>
       </a>
       <nav class="nav-links">
+        <a href="#compare" data-i18n="nav_compare">차별점</a>
         <a href="#features" data-i18n="nav_features">주요 기능</a>
         <a href="#screens" data-i18n="nav_screens">앱 미리보기</a>
         <a href="#privacy" data-i18n="nav_privacy">로컬 저장</a>
@@ -232,30 +268,65 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="pill"><span class="dot"></span><span data-i18n="hero_pill">Android · 삼성 헬스 · 헬스 커넥트 자동 연동</span></div>
-        <h1 data-i18n-html="hero_title">저울 없이,<br />사진 한 장 식단 기록</h1>
+        <div class="pill"><span class="dot"></span><span data-i18n="hero_pill">로그인 없음 · 광고 없음 · 삼성 헬스 · Apple 건강 양방향 연동</span></div>
+        <h1 data-i18n-html="hero_title">로그인도, 저울도 없이.<br />사진 한 장 식단 기록</h1>
         <p class="lead" data-i18n-html="hero_lead">
-          반찬 많은 한식부터 지인들과 나눠 먹는 외식까지.<br />
-          사진만 찍으면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석하고
-          <strong>삼성 헬스</strong> 음식 탭까지 한 번에 기록해 드립니다.
+          쇼핑몰·광고·복잡한 메뉴 없이 식단과 감량에만 집중하세요.<br />
+          사진 한 장이면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석해 <strong>삼성 헬스 · Apple 건강</strong>에 바로 기록하고, 내 운동량과 묶어 주간 코칭까지 해드립니다.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener" data-i18n="hero_cta1">
             Google Play에서 설치하기
           </a>
-          <a class="btn btn-secondary" href="#screens" data-i18n="hero_cta2">화면 미리보기</a>
+          <a class="btn btn-secondary" href="#compare" data-i18n="hero_cta2">왜 노그램인가요?</a>
         </div>
         <div class="hero-badges">
-          <span data-i18n="badge_1">회원가입 없음</span>
-          <span data-i18n="badge_2">음식·영양성분표 사진 분석</span>
-          <span data-i18n="badge_3">삼성 헬스 6끼니 연동</span>
-          <span data-i18n="badge_4">노그램 AI 주간 코칭</span>
+          <span data-i18n="badge_1">회원가입 · 광고 0</span>
+          <span data-i18n="badge_2">음식·영양성분표 분석</span>
+          <span data-i18n="badge_3">삼성 헬스 · Apple 건강 양방향</span>
+          <span data-i18n="badge_4">노그램 AI 주간 코칭 · 14일 TDEE</span>
         </div>
       </div>
 
       <div class="hero-visual">
         <div class="hero-phone"><img src="assets/02_korean_ai_scale.jpg" data-src-ko="assets/02_korean_ai_scale.jpg" data-src-en="assets/en/02_pasta_ai_scale.jpg" alt="NoGram AI Meal Detection" /></div>
         <div class="hero-phone offset"><img src="assets/03_samsung_health_sync.jpg" data-src-ko="assets/03_samsung_health_sync.jpg" data-src-en="assets/en/03_samsung_health_sync.jpg" alt="Samsung Health Auto Sync" /></div>
+      </div>
+    </section>
+
+    <!-- Why Different (Comparison) -->
+    <section id="compare">
+      <div class="sec-head">
+        <div class="eyebrow">WHY DIFFERENT</div>
+        <h2 data-i18n="cmp_heading">단순 칼로리 앱과 확실히 다른 4가지</h2>
+        <p data-i18n="cmp_sub">광고를 보거나 쇼핑몰을 거치지 않고, 내 건강 앱에 기록이 그대로 쌓이는 가장 가벼운 식단 도구입니다.</p>
+      </div>
+      <div class="compare-wrap">
+        <div class="compare-head">
+          <div data-i18n="cmp_col_1">비교 항목</div>
+          <div data-i18n="cmp_col_2">일반 식단 · 건강 앱</div>
+          <div class="hi" data-i18n="cmp_col_3">노그램 (NoGram)</div>
+        </div>
+        <div class="compare-row">
+          <div class="topic" data-i18n="cmp_r1_t">시작 속도 · 프라이버시</div>
+          <div class="other" data-i18n="cmp_r1_o">회원가입 필수 · 서버 저장 · 광고와 쇼핑몰 배너</div>
+          <div class="nogram" data-i18n="cmp_r1_n">로그인·광고 0 · 설치 즉시 기록 · 100% 기기 로컬 저장</div>
+        </div>
+        <div class="compare-row">
+          <div class="topic" data-i18n="cmp_r2_t">삼성 헬스 · Apple 건강</div>
+          <div class="other" data-i18n="cmp_r2_o">데이터 읽어오기 위주 · 식단 내보내기 누락 또는 중복 입력</div>
+          <div class="nogram" data-i18n="cmp_r2_n">삼성 헬스 SDK · 헬스 커넥트 · Apple 건강 식단·체중 양방향 동기화</div>
+        </div>
+        <div class="compare-row">
+          <div class="topic" data-i18n="cmp_r3_t">현실 식탁 정확도</div>
+          <div class="other" data-i18n="cmp_r3_o">1인분 평균치 고정 · 함께 먹은 외식이나 반만 먹은 양 계산 번거로움</div>
+          <div class="nogram" data-i18n="cmp_r3_n">최대 4장·영양성분표 인식 · 2~5인 나눔 · 음식별 ×0.3~×2 비율</div>
+        </div>
+        <div class="compare-row">
+          <div class="topic" data-i18n="cmp_r4_t">기록 그 다음 코칭</div>
+          <div class="other" data-i18n="cmp_r4_o">섭취 칼로리 숫자 나열로 끝 · 내 운동량과 체중 변화는 따로 확인</div>
+          <div class="nogram" data-i18n="cmp_r4_n">목표 체중 + 7일 운동·걸음 + 순수 체지방 + 14일 실제 TDEE · 노그램 AI 코칭</div>
+        </div>
       </div>
     </section>
 
@@ -378,36 +449,51 @@
   <script>
     const DICT = {
       ko: {
-        _title: "노그램 (NoGram) — 저울 없는 사진 한 장 AI 식단 기록 & 삼성 헬스 연동",
+        _title: "노그램 (NoGram) — 로그인·저울 없는 AI 식단 기록 · 삼성 헬스 & Apple 건강 양방향 연동",
         brand_main: "노그램", brand_sub: "NoGram",
-        nav_features: "주요 기능", nav_screens: "앱 미리보기", nav_privacy: "로컬 저장",
+        nav_compare: "차별점", nav_features: "주요 기능", nav_screens: "앱 미리보기", nav_privacy: "로컬 저장",
         nav_pricing: "요금제", nav_policy: "개인정보처리방침", nav_cta: "Google Play 받기",
-        hero_pill: "Android · 삼성 헬스 · 헬스 커넥트 자동 연동",
-        hero_title: "저울 없이,<br />사진 한 장 식단 기록",
-        hero_lead: "반찬 많은 한식부터 지인들과 나눠 먹는 외식까지.<br />사진만 찍으면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석하고 <strong>삼성 헬스</strong> 음식 탭까지 한 번에 기록해 드립니다.",
-        hero_cta1: "Google Play에서 설치하기", hero_cta2: "화면 미리보기",
-        badge_1: "회원가입 없음", badge_2: "음식·영양성분표 사진 분석", badge_3: "삼성 헬스 6끼니 연동", badge_4: "노그램 AI 주간 코칭",
-        feat_heading: "한국 식탁에 딱 맞춘 4가지 기능",
-        feat_sub: "번거로운 검색과 그램(g) 입력을 덜어내고, 매일 꾸준히 남길 수 있게 설계했습니다.",
+        hero_pill: "로그인 없음 · 광고 없음 · 삼성 헬스 · Apple 건강 양방향 연동",
+        hero_title: "로그인도, 저울도 없이.<br />사진 한 장 식단 기록",
+        hero_lead: "쇼핑몰·광고·복잡한 메뉴 없이 식단과 감량에만 집중하세요.<br />사진 한 장이면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석해 <strong>삼성 헬스 · Apple 건강</strong>에 바로 기록하고, 내 운동량과 묶어 주간 코칭까지 해드립니다.",
+        hero_cta1: "Google Play에서 설치하기", hero_cta2: "왜 노그램인가요?",
+        badge_1: "회원가입 · 광고 0", badge_2: "음식·영양성분표 분석", badge_3: "삼성 헬스 · Apple 건강 양방향", badge_4: "노그램 AI 주간 코칭 · 14일 TDEE",
+        cmp_heading: "단순 칼로리 앱과 확실히 다른 4가지",
+        cmp_sub: "광고를 보거나 쇼핑몰을 거치지 않고, 내 건강 앱에 기록이 그대로 쌓이는 가장 가벼운 식단 도구입니다.",
+        cmp_col_1: "비교 항목", cmp_col_2: "일반 식단 · 건강 앱", cmp_col_3: "노그램 (NoGram)",
+        cmp_r1_t: "시작 속도 · 프라이버시",
+        cmp_r1_o: "회원가입 필수 · 서버 저장 · 광고와 쇼핑몰 배너",
+        cmp_r1_n: "로그인·광고 0 · 설치 즉시 기록 · 100% 기기 로컬 저장",
+        cmp_r2_t: "삼성 헬스 · Apple 건강",
+        cmp_r2_o: "데이터 읽어오기 위주 · 식단 내보내기 누락 또는 중복 입력",
+        cmp_r2_n: "삼성 헬스 SDK · 헬스 커넥트 · Apple 건강 식단·체중 양방향 동기화",
+        cmp_r3_t: "현실 식탁 정확도",
+        cmp_r3_o: "1인분 평균치 고정 · 함께 먹은 외식이나 반만 먹은 양 계산 번거로움",
+        cmp_r3_n: "최대 4장·영양성분표 인식 · 2~5인 나눔 · 음식별 ×0.3~×2 비율",
+        cmp_r4_t: "기록 그 다음 코칭",
+        cmp_r4_o: "섭취 칼로리 숫자 나열로 끝 · 내 운동량과 체중 변화는 따로 확인",
+        cmp_r4_n: "목표 체중 + 7일 운동·걸음 + 순수 체지방 + 14일 실제 TDEE · 노그램 AI 코칭",
+        feat_heading: "매일 꾸준히 남길 수 있는 4가지 핵심 기능",
+        feat_sub: "번거로운 검색과 그램(g) 입력을 덜어내고, 내 건강 앱과 하나로 이어지게 설계했습니다.",
         f1_t: "음식 · 영양성분표 사진 최대 4장 분석",
         f1_p: "한식 상차림·외식 메뉴는 물론 가공식품 영양성분표까지 찍기만 하면 노그램 AI가 칼로리와 탄단지를 자동 인식해 분리합니다.",
-        f2_t: "2~4인 나눔 & 음식별 먹은 양 비율",
+        f2_t: "2~5인 나눔 & 음식별 먹은 양 비율",
         f2_p: "함께 나눠 먹은 삼겹살·파스타는 인원 슬라이더로 내 몫만 계산하고, 음식 카드마다 ×0.3부터 ×2까지 먹은 비율을 세밀하게 조절할 수 있어요.",
-        f3_t: "삼성 헬스 · 헬스 커넥트 자동 동기화",
-        f3_p: "저장 한 번이면 아침·점심·저녁·간식 6끼니 기준에 맞춰 삼성 헬스 음식 탭에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.",
-        f4_t: "목표 체중 · 노그램 AI 주간 코칭",
-        f4_p: "7일 식단·단백질·운동·걸음 수와 목표 체중을 한눈에 집계하고, 순수 체지방 감량과 다음 주 맞춤 운동·식단 가이드를 노그램 AI가 코칭해 드립니다.",
+        f3_t: "삼성 헬스 · 헬스 커넥트 · Apple 건강 양방향 동기화",
+        f3_p: "저장 한 번이면 아침·점심·저녁·간식 6끼니와 체중이 내 건강 앱에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.",
+        f4_t: "목표 체중 · 노그램 AI 주간 코칭 · 14일 TDEE",
+        f4_p: "7일 식단·단백질·운동·걸음 수와 목표 체중을 한눈에 집계하고, 순수 체지방 감량과 14일 실제 하루 소비 칼로리·다음 주 가이드를 코칭해 드립니다.",
         scr_heading: "눈이 편안한 모던 키친 디자인",
         scr_sub: "복잡한 숫자 표 대신 따뜻한 크림·세이지 톤으로 매일 열어보고 싶은 식단 기록 화면을 만들었습니다.",
         priv_title: "회원가입 없이,<br />내 식단과 사진은 내 폰에만",
         priv_desc: "로그인이나 계정 생성 없이 설치 즉시 바로 기록을 시작할 수 있습니다. 모든 식사 기록, 사진, 신체 목표, 헬스 데이터는 노그램 서버가 아닌 사용자 기기 내부에만 안전하게 보관됩니다.",
         priv_1: "회원가입 · 로그인 절차 없음", priv_2: "식사 사진 · 기록 외부 서버 보관 0건",
-        priv_3: "광고 · 제3자 건강 데이터 판매 없음", priv_4: "Google Health Connect 제한적 사용 준수",
+        priv_3: "광고 · 쇼핑몰 · 제3자 건강 데이터 판매 없음", priv_4: "Google Health Connect · Samsung Health 정책 준수",
         price_heading: "부담 없이 무료로 시작하세요",
-        price_sub: "기본 식단 기록과 삼성 헬스 연동은 평생 무료이며, 노그램 AI를 매일 쓰실 때만 플러스를 선택하시면 됩니다.",
+        price_sub: "기본 식단 기록과 삼성 헬스 · Apple 건강 연동은 평생 무료이며, 노그램 AI를 매일 쓰실 때만 플러스를 선택하시면 됩니다.",
         p_free_title: "무료", p_free_price: "0원 <span>/ 평생</span>", p_free_sub: "로그인 없이 바로 사용",
         p_free_1: "월 5회 노그램 AI 사진·음성·텍스트 분석", p_free_2: "무제한 식단 직접 입력 및 날짜·6끼니 선택",
-        p_free_3: "삼성 헬스 · 헬스 커넥트 식단·체중 양방향 동기화", p_free_4: "목표 체중 트래커 · 7일 운동 표 · 14일 적응형 리포트",
+        p_free_3: "삼성 헬스 · 헬스 커넥트 · Apple 건강 식단·체중 양방향 동기화", p_free_4: "목표 체중 트래커 · 7일 운동 표 · 14일 적응형 리포트",
         p_free_5: "노그램 AI 주간 코칭 첫 1회 무료 체험 · 커스텀 중량계", p_free_cta: "무료로 시작하기",
         p_plus_badge: "59% 절약", p_plus_title: "노그램 플러스",
         p_plus_price: "39,000원 <span>/ 연 (월 3,250원)</span>", p_plus_sub: "월간 플랜 7,900원/월도 선택 가능",
@@ -417,36 +503,51 @@
         foot_copy: "© 2026 노그램 (NoGram). All rights reserved.", foot_contact: "문의: eejyng94@gmail.com",
       },
       en: {
-        _title: "NoGram — No Kitchen Scale. Just One Photo. AI Meal Logger & Samsung Health Sync",
+        _title: "NoGram — No Login, No Scale. AI Meal Logger with Two-Way Samsung & Apple Health Sync",
         brand_main: "NoGram", brand_sub: "",
-        nav_features: "Features", nav_screens: "Preview", nav_privacy: "Privacy",
+        nav_compare: "Why NoGram", nav_features: "Features", nav_screens: "Preview", nav_privacy: "Privacy",
         nav_pricing: "Pricing", nav_policy: "Privacy Policy", nav_cta: "Get on Google Play",
-        hero_pill: "Android · Samsung Health & Health Connect Sync",
-        hero_title: "No Kitchen Scale.<br />Just One Photo.",
-        hero_lead: "From everyday home-cooked plates to shared restaurant meals.<br />Snap a photo and let <strong>NoGram AI</strong> estimate calories &amp; macros—then auto-sync straight to <strong>Samsung Health</strong>.",
-        hero_cta1: "Download on Google Play", hero_cta2: "See App Preview",
-        badge_1: "No Login Required", badge_2: "Meals & Nutrition Labels", badge_3: "Samsung Health 6 Slots", badge_4: "NoGram AI Weekly Coach",
-        feat_heading: "4 Features Built for Real-World Meals",
-        feat_sub: "Skip tedious food searches and gram weighing. Log every meal effortlessly and stay consistent.",
+        hero_pill: "No Login · No Ads · Two-Way Samsung Health & Apple Health Sync",
+        hero_title: "No Login. No Scale.<br />Just One Meal Photo.",
+        hero_lead: "Zero ads, zero account walls, zero clutter—built purely for effortless nutrition & fat loss.<br />Snap a photo and let <strong>NoGram AI</strong> log calories &amp; macros straight into <strong>Samsung Health &amp; Apple Health</strong>, then coach your week from your real workouts.",
+        hero_cta1: "Download on Google Play", hero_cta2: "Why NoGram?",
+        badge_1: "No Login · Zero Ads", badge_2: "Meals & Nutrition Labels", badge_3: "Two-Way Health Sync", badge_4: "NoGram AI Coach & 14-Day TDEE",
+        cmp_heading: "4 Ways NoGram Beats Ordinary Trackers",
+        cmp_sub: "No sign-up walls or bloated menus—just a calm, local-first food logger that writes cleanly into your own health app.",
+        cmp_col_1: "What Matters", cmp_col_2: "Typical Diet & Health Apps", cmp_col_3: "NoGram",
+        cmp_r1_t: "Speed & Privacy",
+        cmp_r1_o: "Account required, cloud-stored food logs, ads & store popups",
+        cmp_r1_n: "Zero login, zero ads, instant logging, 100% local on your phone",
+        cmp_r2_t: "Samsung & Apple Health",
+        cmp_r2_o: "Read-only or incomplete exports that force double-logging",
+        cmp_r2_n: "Full two-way sync for meals (6 slots) & weight via Samsung Health SDK, Health Connect & Apple Health",
+        cmp_r3_t: "Real-World Accuracy",
+        cmp_r3_o: "Rigid 1-serving averages that break on shared plates or half portions",
+        cmp_r3_n: "Up to 4 photos + nutrition labels, 2–5 people split & ×0.3–×2 per-dish ratios",
+        cmp_r4_t: "Actionable Coaching",
+        cmp_r4_o: "Stops at raw calorie numbers—leaves workouts & weight trends disconnected",
+        cmp_r4_n: "Goal weight + 7-day workouts & steps + pure fat change + 14-day adaptive TDEE & NoGram AI Weekly Coach",
+        feat_heading: "4 Core Features Built for Daily Consistency",
+        feat_sub: "Skip tedious food searches and gram weighing. Everything flows seamlessly into the health app you already use.",
         f1_t: "Snap Meals & Nutrition Labels (Up to 4 Photos)",
         f1_p: "Snap plated meals, sides, drinks—or packaged nutrition labels. NoGram AI reads exact label numbers and separates every dish automatically.",
         f2_t: "Shared Meals & Per-Dish Portion Ratios",
         f2_p: "Split group meals with a simple slider (2–5+ people) and fine-tune each dish from ×0.3 to ×2 with one tap.",
-        f3_t: "Automatic Samsung Health & Health Connect Sync",
-        f3_p: "Save once and sync across all 6 meal slots (Breakfast, AM Snack, Lunch, PM Snack, Dinner, Late Snack). Edits and deletes sync too.",
-        f4_t: "Goal Weight & NoGram AI Weekly Coach",
-        f4_p: "Track goal weight with 1-tap Health Connect weight sync, view 7-day meals, workouts & pure fat change, and get tailored next-week coaching from NoGram AI.",
+        f3_t: "Two-Way Samsung Health, Health Connect & Apple Health Sync",
+        f3_p: "Save once and sync meals (6 slots) and weight straight to your health hub. Edits and deletes stay in sync too.",
+        f4_t: "Goal Weight, NoGram AI Weekly Coach & 14-Day TDEE",
+        f4_p: "Track goal weight with 1-tap weight sync, view 7-day meals, workouts & pure fat change, and get tailored next-week coaching from NoGram AI.",
         scr_heading: "Calm Modern Kitchen Aesthetic",
         scr_sub: "Warm cream and sage tones designed to make daily nutrition tracking feel effortless instead of clinical.",
         priv_title: "No Account Needed.<br />Your Meals Stay on Your Phone.",
         priv_desc: "Start logging the moment you open the app—no sign-up or login required. All meal logs, photos, body goals, and health data stay strictly on your device.",
         priv_1: "Zero account or login required", priv_2: "Zero meal photos or logs stored on cloud servers",
-        priv_3: "No ads and never sells health data", priv_4: "Google Health Connect Limited Use compliant",
+        priv_3: "No ads, no storefront clutter, never sells health data", priv_4: "Google Health Connect & Samsung Health policy compliant",
         price_heading: "Start Free, Upgrade Anytime",
-        price_sub: "Core logging and Samsung Health sync are free forever. Upgrade to NoGram Plus for unlimited AI analysis.",
+        price_sub: "Core logging and Samsung Health / Apple Health sync are free forever. Upgrade to NoGram Plus for unlimited AI analysis.",
         p_free_title: "Free", p_free_price: "$0 <span>/ forever</span>", p_free_sub: "No sign-up required",
         p_free_1: "5 NoGram AI photo, voice & text analyses / month", p_free_2: "Unlimited manual entry with date & 6 meal slots",
-        p_free_3: "Two-way Samsung Health & Health Connect meal & weight sync", p_free_4: "Goal weight tracker, 7-day workout table & 14-day TDEE report",
+        p_free_3: "Two-way Samsung Health, Health Connect & Apple Health sync", p_free_4: "Goal weight tracker, 7-day workout table & 14-day TDEE report",
         p_free_5: "1 free NoGram AI weekly coaching trial + custom scale colors", p_free_cta: "Start Free",
         p_plus_badge: "Save 58%", p_plus_title: "NoGram Plus",
         p_plus_price: "$39.99 <span>/ yr ($3.33/mo)</span>", p_plus_sub: "Or $7.99/month flexible plan",
