@@ -102,15 +102,177 @@
       background: var(--surface); border: 1px solid var(--line);
       padding: 6px 12px; border-radius: 999px;
     }
-    .hero-visual { display: flex; justify-content: center; gap: 16px; position: relative; }
+    .hero-visual { display: flex; justify-content: center; gap: 16px; position: relative; padding: 14px 0; }
     .hero-phone {
       width: 220px; border-radius: 26px; overflow: hidden;
       box-shadow: 0 24px 54px rgba(31, 29, 26, 0.16);
       border: 1px solid rgba(255,255,255,0.7);
-      background: var(--surface);
+      background: var(--surface); position: relative;
     }
     .hero-phone.offset { margin-top: 34px; }
     .hero-phone img { width: 100%; display: block; }
+    .hero-phone.scan-active::after {
+      content: ""; position: absolute; left: 0; right: 0; top: -18%; height: 26%;
+      background: linear-gradient(180deg, rgba(102,128,106,0) 0%, rgba(102,128,106,0.28) 85%, rgba(102,128,106,0.85) 100%);
+      border-bottom: 2px solid #7CA182;
+      animation: scanSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes scanSweep {
+      0%, 10% { top: -24%; opacity: 0; }
+      20% { opacity: 1; }
+      75% { top: 82%; opacity: 1; }
+      90%, 100% { top: 102%; opacity: 0; }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-tag {
+      position: absolute; z-index: 5;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(201, 214, 200, 0.95);
+      border-radius: 14px; padding: 8px 13px;
+      box-shadow: 0 12px 28px rgba(31, 29, 26, 0.14);
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 700; color: var(--ink);
+      white-space: nowrap; animation: floatY 4.2s ease-in-out infinite;
+    }
+    .float-tag .ft-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); flex-shrink: 0; }
+    .float-tag.t1 { top: -2px; left: -10px; animation-delay: 0s; }
+    .float-tag.t2 { bottom: 26px; left: -18px; animation-delay: 1.2s; background: #233126; color: #FBF9F5; border-color: rgba(255,255,255,0.16); }
+    .float-tag.t2 .ft-dot { background: #8FBC96; }
+    .float-tag.t3 { top: 20px; right: -12px; animation-delay: 2.1s; }
+
+    /* Deep Forest Sage Impact Band */
+    .impact-band {
+      background: linear-gradient(135deg, #1E2B21 0%, #2B3D2F 100%);
+      color: #FBF9F5; border-radius: 28px; padding: 38px 32px;
+      margin: 8px 0 18px;
+      box-shadow: 0 22px 50px rgba(30, 43, 33, 0.22);
+      position: relative; overflow: hidden;
+    }
+    .impact-band::before {
+      content: ""; position: absolute; right: -80px; top: -80px;
+      width: 280px; height: 280px; border-radius: 50%;
+      border: 1px solid rgba(163, 198, 169, 0.18); pointer-events: none;
+    }
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; z-index: 1;
+    }
+    .impact-item {
+      padding: 6px 14px; border-left: 1px solid rgba(251, 249, 245, 0.14);
+    }
+    .impact-item:first-child { border-left: none; padding-left: 4px; }
+    .impact-num {
+      font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -1px;
+      color: #D7E8D9; line-height: 1.1; margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .impact-label { font-size: 14px; font-weight: 700; color: #FBF9F5; margin-bottom: 3px; }
+    .impact-sub { font-size: 12.5px; color: rgba(251, 249, 245, 0.72); line-height: 1.45; }
+
+    /* Interactive 5-Second Live Demo */
+    .demo-shell {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 28px; padding: 28px;
+      box-shadow: 0 20px 50px rgba(31, 29, 26, 0.08);
+    }
+    .demo-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px;
+    }
+    .demo-tab {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .demo-tab:hover { border-color: var(--sage); color: var(--ink); }
+    .demo-tab.active {
+      background: #233126; color: #FBF9F5; border-color: #233126;
+      box-shadow: 0 8px 20px rgba(35, 49, 38, 0.22);
+    }
+    .demo-grid {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 26px; align-items: stretch;
+    }
+    .demo-stage {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: var(--bg); border: 1px solid var(--line);
+      min-height: 340px; display: flex; align-items: center; justify-content: center;
+    }
+    .demo-stage img {
+      width: 100%; height: 100%; max-height: 430px; object-fit: cover; display: block;
+      transition: transform .35s ease;
+    }
+    .demo-stage.scanning::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%;
+      background: linear-gradient(180deg, rgba(102,128,106,0), rgba(102,128,106,0.42), rgba(143,188,150,0.95));
+      border-bottom: 3px solid #9BD0A3;
+      animation: demoBeam 0.58s ease-in-out forwards;
+      pointer-events: none;
+    }
+    @keyframes demoBeam {
+      0% { top: -22%; opacity: 0.9; }
+      100% { top: 105%; opacity: 0.2; }
+    }
+    .demo-scan-pill {
+      position: absolute; bottom: 14px; left: 14px;
+      background: rgba(31, 29, 26, 0.82); color: #FBF9F5;
+      backdrop-filter: blur(8px); padding: 7px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .demo-scan-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #8FBC96; }
+    .demo-panel {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .demo-total-box {
+      background: #233126; color: #FBF9F5; border-radius: 20px; padding: 20px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .demo-kcal {
+      font-size: 34px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .demo-kcal span { font-size: 15px; font-weight: 600; color: #BFD4C2; margin-left: 3px; }
+    .demo-macros { display: flex; gap: 12px; font-size: 13px; color: #D7E8D9; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .demo-macros b { color: #fff; }
+    .demo-share-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 15px; padding: 10px 14px;
+    }
+    .demo-share-label { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .demo-share-btns { display: flex; gap: 6px; }
+    .share-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      padding: 5px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .share-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .demo-items { display: grid; gap: 10px; }
+    .demo-item {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 15px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .demo-item-name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .demo-item-meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .ratio-group { display: inline-flex; gap: 4px; background: var(--surface); padding: 3px; border-radius: 10px; border: 1px solid var(--line); }
+    .ratio-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 7px; cursor: pointer;
+    }
+    .ratio-btn.active { background: var(--sage); color: #fff; }
+    .demo-save-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .demo-save-btn {
+      width: 100%; padding: 14px 20px; border-radius: 15px; font-size: 15px; font-weight: 700;
+      border: none; background: var(--sage); color: #fff; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(102, 128, 106, 0.28); transition: all .18s ease;
+    }
+    .demo-save-btn:hover { background: var(--sage-dark); transform: translateY(-1px); }
+    .demo-toast {
+      min-height: 22px; font-size: 13px; font-weight: 700; color: var(--sage-dark);
+      text-align: center; opacity: 0; transform: translateY(4px); transition: all .22s ease;
+    }
+    .demo-toast.show { opacity: 1; transform: translateY(0); }
 
     /* Section Header */
     .sec-head { text-align: center; max-width: 620px; margin: 0 auto 44px; }
@@ -274,7 +436,11 @@
       .hero p.lead { margin: 0 auto 24px; }
       .hero-actions, .hero-badges { justify-content: center; }
       .hero-phone { width: 44%; max-width: 190px; }
-      .grid-4, .gallery-wrap, .privacy-box, .pricing-grid, .spotlight, .spotlight.reverse, .privacy-list { grid-template-columns: 1fr; }
+      .grid-4, .gallery-wrap, .privacy-box, .pricing-grid, .spotlight, .spotlight.reverse, .privacy-list, .demo-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .impact-item { border-left: none; padding: 8px 4px; border-top: 1px solid rgba(251, 249, 245, 0.14); }
+      .impact-item:nth-child(1), .impact-item:nth-child(2) { border-top: none; }
+      .float-tag { display: none; }
       .spotlight.reverse .spot-media { order: 0; }
       .compare-head { display: none; }
       .compare-row { grid-template-columns: 1fr; padding: 14px 0; }
@@ -295,6 +461,7 @@
         <span data-i18n="brand_main">노그램</span><span class="sub" data-i18n="brand_sub">NoGram</span>
       </a>
       <nav class="nav-links">
+        <a href="#demo" data-i18n="nav_demo">직접 체험</a>
         <a href="#compare" data-i18n="nav_compare">차별점</a>
         <a href="#features" data-i18n="nav_features">주요 기능</a>
         <a href="#screens" data-i18n="nav_screens">앱 미리보기</a>
@@ -328,7 +495,7 @@
           <a class="btn btn-primary" href="https://play.google.com/apps/internaltest/4699945778687748212" target="_blank" rel="noopener" data-i18n="hero_cta1">
             Google Play에서 설치하기
           </a>
-          <a class="btn btn-secondary" href="#compare" data-i18n="hero_cta2">왜 노그램인가요?</a>
+          <a class="btn btn-secondary" href="#demo" data-i18n="hero_cta2">5초 직접 체험하기 ↓</a>
         </div>
         <div class="hero-badges">
           <span data-i18n="badge_1">회원가입 · 광고 0</span>
@@ -339,8 +506,89 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-phone"><img src="assets/02_korean_ai_scale.jpg" data-src-ko="assets/02_korean_ai_scale.jpg" data-src-en="assets/en/02_pasta_ai_scale.jpg" alt="NoGram AI Meal Detection" /></div>
+        <div class="float-tag t1"><span class="ft-dot"></span><span data-i18n="ft_1">단백질 +38g 자동 계산</span></div>
+        <div class="float-tag t2"><span class="ft-dot"></span><span data-i18n="ft_2">삼성 헬스 · Apple 건강 기록 완료 ✓</span></div>
+        <div class="float-tag t3"><span class="ft-dot"></span><span data-i18n="ft_3">로그인 · 광고 0</span></div>
+        <div class="hero-phone scan-active"><img src="assets/02_korean_ai_scale.jpg" data-src-ko="assets/02_korean_ai_scale.jpg" data-src-en="assets/en/02_pasta_ai_scale.jpg" alt="NoGram AI Meal Detection" /></div>
         <div class="hero-phone offset"><img src="assets/03_samsung_health_sync.jpg" data-src-ko="assets/03_samsung_health_sync.jpg" data-src-en="assets/en/03_samsung_health_sync.jpg" alt="Samsung Health Auto Sync" /></div>
+      </div>
+    </section>
+
+    <!-- Deep Forest Sage Impact Band -->
+    <div class="impact-band" aria-label="Key Numbers">
+      <div class="impact-grid">
+        <div class="impact-item">
+          <div class="impact-num" data-i18n="imp1_n">0초</div>
+          <div class="impact-label" data-i18n="imp1_t">로그인 없이 즉시 시작</div>
+          <div class="impact-sub" data-i18n="imp1_s">계정 생성·인증 없이 설치하자마자 기록</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-num" data-i18n="imp2_n">4장</div>
+          <div class="impact-label" data-i18n="imp2_t">음식·영양성분표 동시 분석</div>
+          <div class="impact-sub" data-i18n="imp2_s">한식 상차림부터 가공식품 표까지 한 번에</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-num" data-i18n="imp3_n">6끼니</div>
+          <div class="impact-label" data-i18n="imp3_t">건강 앱 양방향 동기화</div>
+          <div class="impact-sub" data-i18n="imp3_s">삼성 헬스·헬스 커넥트·Apple 건강 자동 쓰기</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-num" data-i18n="imp4_n">0건</div>
+          <div class="impact-label" data-i18n="imp4_t">광고·쇼핑몰·서버 저장</div>
+          <div class="impact-sub" data-i18n="imp4_s">내 식단과 사진은 100% 내 폰에만 보관</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 5-Second Live Demo -->
+    <section id="demo">
+      <div class="sec-head">
+        <div class="eyebrow">INTERACTIVE DEMO</div>
+        <h2 data-i18n="demo_heading">앱 깔기 전에, 5초만 직접 눌러보세요</h2>
+        <p data-i18n="demo_sub">메뉴를 고르고 인원 수와 먹은 비율을 조절해 보면 노그램이 얼마나 가벼운지 바로 느껴집니다.</p>
+      </div>
+      <div class="demo-shell">
+        <div class="demo-tabs" role="tablist">
+          <button type="button" class="demo-tab active" data-demo-preset="korean" data-i18n="demo_t1">🍚 한식 백반 상차림</button>
+          <button type="button" class="demo-tab" data-demo-preset="pasta" data-i18n="demo_t2">🍝 외식 트러플 파스타</button>
+          <button type="button" class="demo-tab" data-demo-preset="label" data-i18n="demo_t3">🏷️ 그릭요거트 영양성분표</button>
+        </div>
+        <div class="demo-grid">
+          <div class="demo-stage" id="demoStage">
+            <img id="demoImg" src="assets/02_korean_ai_scale.jpg" alt="Interactive NoGram AI demo" />
+            <div class="demo-scan-pill"><span class="dot"></span><span id="demoScanStatus">노그램 AI 분석 완료 · 3개 항목</span></div>
+          </div>
+          <div class="demo-panel">
+            <div class="demo-total-box">
+              <div>
+                <div style="font-size:12px;color:#BFD4C2;font-weight:700;margin-bottom:2px;" data-i18n="demo_total_lbl">내 몫 합계</div>
+                <div class="demo-kcal"><span id="demoTotalKcal" style="font-size:34px;color:#fff;margin-left:0;">615</span><span>kcal</span></div>
+              </div>
+              <div class="demo-macros">
+                <div><span data-i18n="m_carb">탄</span> <b id="demoTotalCarb">68g</b></div>
+                <div><span data-i18n="m_prot">단</span> <b id="demoTotalProt">38g</b></div>
+                <div><span data-i18n="m_fat">지</span> <b id="demoTotalFat">19g</b></div>
+              </div>
+            </div>
+
+            <div class="demo-share-bar">
+              <div class="demo-share-label" data-i18n="demo_share_lbl">함께 먹은 인원 (공유 메뉴 자동 분할)</div>
+              <div class="demo-share-btns">
+                <button type="button" class="share-btn active" data-share="1" data-i18n="sh_1">혼자</button>
+                <button type="button" class="share-btn" data-share="2" data-i18n="sh_2">2인</button>
+                <button type="button" class="share-btn" data-share="3" data-i18n="sh_3">3인</button>
+                <button type="button" class="share-btn" data-share="4" data-i18n="sh_4">4인</button>
+              </div>
+            </div>
+
+            <div class="demo-items" id="demoItems"></div>
+
+            <div class="demo-save-wrap">
+              <button type="button" class="demo-save-btn" id="demoSaveBtn" data-i18n="demo_save_btn">삼성 헬스 · Apple 건강에 바로 기록하기</button>
+              <div class="demo-toast" id="demoToast"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -565,12 +813,24 @@
       ko: {
         _title: "노그램 (NoGram) — 로그인·저울 없는 AI 식단 기록 · 삼성 헬스 & Apple 건강 양방향 연동",
         brand_main: "노그램", brand_sub: "NoGram",
-        nav_compare: "차별점", nav_features: "주요 기능", nav_screens: "앱 미리보기", nav_privacy: "로컬 저장",
+        nav_demo: "직접 체험", nav_compare: "차별점", nav_features: "주요 기능", nav_screens: "앱 미리보기", nav_privacy: "로컬 저장",
         nav_pricing: "요금제", nav_policy: "개인정보처리방침", nav_cta: "Google Play 받기",
         hero_pill: "로그인 없음 · 광고 없음 · 삼성 헬스 · Apple 건강 양방향 연동",
         hero_title: "로그인도, 저울도 없이.<br />사진 한 장 식단 기록",
         hero_lead: "쇼핑몰·광고·복잡한 메뉴 없이 식단과 감량에만 집중하세요.<br />사진 한 장이면 <strong>노그램 AI</strong>가 칼로리·탄단지를 분석해 <strong>삼성 헬스 · Apple 건강</strong>에 바로 기록하고, 내 운동량과 묶어 주간 코칭까지 해드립니다.",
-        hero_cta1: "Google Play에서 설치하기", hero_cta2: "왜 노그램인가요?",
+        hero_cta1: "Google Play에서 설치하기", hero_cta2: "5초 직접 체험하기 ↓",
+        ft_1: "단백질 +38g 자동 계산", ft_2: "삼성 헬스 · Apple 건강 기록 완료 ✓", ft_3: "로그인 · 광고 0",
+        imp1_n: "0초", imp1_t: "로그인 없이 즉시 시작", imp1_s: "계정 생성·인증 없이 설치하자마자 기록",
+        imp2_n: "4장", imp2_t: "음식·영양성분표 동시 분석", imp2_s: "한식 상차림부터 가공식품 표까지 한 번에",
+        imp3_n: "6끼니", imp3_t: "건강 앱 양방향 동기화", imp3_s: "삼성 헬스·헬스 커넥트·Apple 건강 자동 쓰기",
+        imp4_n: "0건", imp4_t: "광고·쇼핑몰·서버 저장", imp4_s: "내 식단과 사진은 100% 내 폰에만 보관",
+        demo_heading: "앱 깔기 전에, 5초만 직접 눌러보세요",
+        demo_sub: "메뉴를 고르고 인원 수와 먹은 비율을 조절해 보면 노그램이 얼마나 가벼운지 바로 느껴집니다.",
+        demo_t1: "🍚 한식 백반 상차림", demo_t2: "🍝 외식 트러플 파스타", demo_t3: "🏷️ 그릭요거트 영양성분표",
+        demo_total_lbl: "내 몫 합계", m_carb: "탄", m_prot: "단", m_fat: "지",
+        demo_share_lbl: "함께 먹은 인원 (공유 메뉴 자동 분할)",
+        sh_1: "혼자", sh_2: "2인", sh_3: "3인", sh_4: "4인",
+        demo_save_btn: "삼성 헬스 · Apple 건강에 바로 기록하기",
         badge_1: "회원가입 · 광고 0", badge_2: "음식·영양성분표 분석", badge_3: "삼성 헬스 · Apple 건강 양방향", badge_4: "노그램 AI 주간 코칭 · 14일 TDEE",
         cmp_heading: "단순 칼로리 앱과 확실히 다른 4가지",
         cmp_sub: "광고를 보거나 쇼핑몰을 거치지 않고, 내 건강 앱에 기록이 그대로 쌓이는 가장 가벼운 식단 도구입니다.",
@@ -634,12 +894,24 @@
       en: {
         _title: "NoGram — No Login, No Scale. AI Meal Logger with Two-Way Samsung & Apple Health Sync",
         brand_main: "NoGram", brand_sub: "",
-        nav_compare: "Why NoGram", nav_features: "Features", nav_screens: "Preview", nav_privacy: "Privacy",
+        nav_demo: "Live Demo", nav_compare: "Why NoGram", nav_features: "Features", nav_screens: "Preview", nav_privacy: "Privacy",
         nav_pricing: "Pricing", nav_policy: "Privacy Policy", nav_cta: "Get on Google Play",
         hero_pill: "No Login · No Ads · Two-Way Samsung Health & Apple Health Sync",
         hero_title: "No Login. No Scale.<br />Just One Meal Photo.",
         hero_lead: "Zero ads, zero account walls, zero clutter—built purely for effortless nutrition & fat loss.<br />Snap a photo and let <strong>NoGram AI</strong> log calories &amp; macros straight into <strong>Samsung Health &amp; Apple Health</strong>, then coach your week from your real workouts.",
-        hero_cta1: "Download on Google Play", hero_cta2: "Why NoGram?",
+        hero_cta1: "Download on Google Play", hero_cta2: "Try 5-Sec Demo ↓",
+        ft_1: "+38g Protein Detected", ft_2: "Synced to Samsung & Apple Health ✓", ft_3: "Zero Login · Zero Ads",
+        imp1_n: "0 sec", imp1_t: "Start With Zero Login", imp1_s: "Open the app and log your meal immediately",
+        imp2_n: "4 Photos", imp2_t: "Meals & Nutrition Labels", imp2_s: "Scan plated meals and packaged labels together",
+        imp3_n: "6 Slots", imp3_t: "Two-Way Health Sync", imp3_s: "Auto-write meals & weight to Samsung & Apple Health",
+        imp4_n: "0 Ads", imp4_t: "100% Local on Your Phone", imp4_s: "No ads, no storefront clutter, zero cloud photo storage",
+        demo_heading: "Try It Yourself in 5 Seconds",
+        demo_sub: "Pick a meal, adjust shared diners and per-dish ratios—feel how effortless NoGram is before installing.",
+        demo_t1: "🍚 Korean Home Meal", demo_t2: "🍝 Truffle Pasta & Risotto", demo_t3: "🏷️ Protein Bar Label",
+        demo_total_lbl: "Your Share Total", m_carb: "C", m_prot: "P", m_fat: "F",
+        demo_share_lbl: "Shared With (Auto-splits shared dishes)",
+        sh_1: "Solo", sh_2: "2 ppl", sh_3: "3 ppl", sh_4: "4 ppl",
+        demo_save_btn: "Save Straight to Samsung & Apple Health",
         badge_1: "No Login · Zero Ads", badge_2: "Meals & Nutrition Labels", badge_3: "Two-Way Health Sync", badge_4: "NoGram AI Coach & 14-Day TDEE",
         cmp_heading: "4 Ways NoGram Beats Ordinary Trackers",
         cmp_sub: "No sign-up walls or bloated menus—just a calm, local-first food logger that writes cleanly into your own health app.",
@@ -711,7 +983,136 @@
       return navLang.toLowerCase().startsWith("ko") ? "ko" : "en";
     }
 
+    let currentLang = detectLang();
+    const DEMO_PRESETS = {
+      korean: {
+        imgKo: "assets/02_korean_ai_scale.jpg",
+        imgEn: "assets/02_korean_ai_scale.jpg",
+        items: [
+          { ko: "잡곡밥 1공기", en: "Multigrain Rice Bowl", kcal: 300, c: 62, p: 6, f: 2, shared: false },
+          { ko: "고등어 무조림", en: "Braised Mackerel", kcal: 245, c: 4, p: 24, f: 14, shared: true },
+          { ko: "황태무국 · 나물 반찬", en: "Dried Pollack Soup & Sides", kcal: 110, c: 8, p: 12, f: 3, shared: true },
+        ],
+      },
+      pasta: {
+        imgKo: "assets/en/02_pasta_ai_scale.jpg",
+        imgEn: "assets/en/02_pasta_ai_scale.jpg",
+        items: [
+          { ko: "트러플 크림 파스타", en: "Truffle Cream Pasta", kcal: 680, c: 76, p: 22, f: 30, shared: true },
+          { ko: "머쉬룸 리조또", en: "Mushroom Risotto", kcal: 540, c: 68, p: 16, f: 20, shared: true },
+          { ko: "그린 샐러드", en: "Garden Salad", kcal: 95, c: 9, p: 3, f: 5, shared: true },
+        ],
+      },
+      label: {
+        imgKo: "assets/visual_nutrition_label_ko.jpg",
+        imgEn: "assets/en/visual_nutrition_label_en.jpg",
+        items: [
+          { ko: "그릭요거트 (영양정보 표 인식)", en: "Protein Bar (Nutrition Facts Scan)", kcal: 190, c: 14, p: 20, f: 6, shared: false },
+        ],
+      },
+    };
+    let demoPresetKey = "korean";
+    let demoShare = 1;
+    let demoRatios = [1, 1, 1];
+
+    function renderDemo(triggerScan = false) {
+      const preset = DEMO_PRESETS[demoPresetKey];
+      const stage = document.getElementById("demoStage");
+      const img = document.getElementById("demoImg");
+      const status = document.getElementById("demoScanStatus");
+      const itemsWrap = document.getElementById("demoItems");
+      const toast = document.getElementById("demoToast");
+      if (!stage || !itemsWrap) return;
+
+      img.src = currentLang === "en" ? preset.imgEn : preset.imgKo;
+      toast.classList.remove("show");
+      if (triggerScan) {
+        stage.classList.remove("scanning");
+        void stage.offsetWidth;
+        stage.classList.add("scanning");
+        status.textContent = currentLang === "en" ? "NoGram AI scanning..." : "노그램 AI 분석 중...";
+        setTimeout(() => {
+          status.textContent = currentLang === "en"
+            ? `NoGram AI detected ${preset.items.length} item${preset.items.length > 1 ? "s" : ""}`
+            : `노그램 AI 분석 완료 · ${preset.items.length}개 항목`;
+        }, 520);
+      } else {
+        status.textContent = currentLang === "en"
+          ? `NoGram AI detected ${preset.items.length} item${preset.items.length > 1 ? "s" : ""}`
+          : `노그램 AI 분석 완료 · ${preset.items.length}개 항목`;
+      }
+
+      let tKcal = 0, tC = 0, tP = 0, tF = 0;
+      itemsWrap.innerHTML = preset.items.map((it, idx) => {
+        const div = it.shared ? demoShare : 1;
+        const r = demoRatios[idx] || 1;
+        const k = Math.round((it.kcal / div) * r);
+        const c = Math.round((it.c / div) * r);
+        const p = Math.round((it.p / div) * r);
+        const f = Math.round((it.f / div) * r);
+        tKcal += k; tC += c; tP += p; tF += f;
+        const label = currentLang === "en" ? it.en : it.ko;
+        const sharedTag = it.shared && demoShare > 1
+          ? (currentLang === "en" ? ` · 1/${demoShare}` : ` · 1/${demoShare} 나눔`)
+          : "";
+        return `
+          <div class="demo-item">
+            <div>
+              <div class="demo-item-name">${label}</div>
+              <div class="demo-item-meta">${k} kcal · ${currentLang === "en" ? `C ${c}g · P ${p}g · F ${f}g` : `탄 ${c}g · 단 ${p}g · 지 ${f}g`}${sharedTag}</div>
+            </div>
+            <div class="ratio-group">
+              ${[0.5, 1, 1.5].map((rv) => `<button type="button" class="ratio-btn ${r === rv ? "active" : ""}" data-item-idx="${idx}" data-ratio="${rv}">×${rv}</button>`).join("")}
+            </div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("demoTotalKcal").textContent = tKcal.toLocaleString();
+      document.getElementById("demoTotalCarb").textContent = `${tC}g`;
+      document.getElementById("demoTotalProt").textContent = `${tP}g`;
+      document.getElementById("demoTotalFat").textContent = `${tF}g`;
+
+      itemsWrap.querySelectorAll(".ratio-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          demoRatios[Number(btn.dataset.itemIdx)] = Number(btn.dataset.ratio);
+          renderDemo(false);
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-demo-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        demoPresetKey = btn.dataset.demoPreset;
+        demoShare = demoPresetKey === "pasta" ? 2 : 1;
+        demoRatios = DEMO_PRESETS[demoPresetKey].items.map(() => 1);
+        document.querySelectorAll("[data-demo-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-share]").forEach((b) => b.classList.toggle("active", Number(b.dataset.share) === demoShare));
+        renderDemo(true);
+      });
+    });
+
+    document.querySelectorAll("[data-share]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        demoShare = Number(btn.dataset.share);
+        document.querySelectorAll("[data-share]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderDemo(false);
+      });
+    });
+
+    const demoSaveBtn = document.getElementById("demoSaveBtn");
+    if (demoSaveBtn) {
+      demoSaveBtn.addEventListener("click", () => {
+        const kcal = document.getElementById("demoTotalKcal").textContent;
+        const toast = document.getElementById("demoToast");
+        toast.textContent = currentLang === "en"
+          ? `✓ Lunch · ${kcal} kcal synced straight to Samsung Health & Apple Health!`
+          : `✓ 점심 · ${kcal} kcal 삼성 헬스 & Apple 건강에 기록 완료!`;
+        toast.classList.add("show");
+      });
+    }
+
     function applyLang(lang, persist = false) {
+      currentLang = lang;
       const t = DICT[lang] || DICT.en;
       document.documentElement.lang = lang;
       document.title = t._title;
@@ -730,13 +1131,14 @@
         btn.classList.toggle("active", btn.dataset.setLang === lang);
       });
       if (persist) localStorage.setItem("nogram_site_lang", lang);
+      renderDemo(false);
     }
 
     document.querySelectorAll("[data-set-lang]").forEach((btn) => {
       btn.addEventListener("click", () => applyLang(btn.dataset.setLang, true));
     });
 
-    applyLang(detectLang(), false);
+    applyLang(currentLang, false);
   </script>
 
 </body>
