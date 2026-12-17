@@ -74,7 +74,10 @@
       <h2>1. 헬스 커넥트(Health Connect) 권한 및 제한적 사용</h2>
       <ul>
         <li><strong>영양(NUTRITION) 읽기/쓰기</strong>: 기록한 식단을 헬스 커넥트에 동기화하고, 다른 헬스 앱의 섭취 기록을 함께 표시하기 위해 사용합니다.</li>
-        <li><strong>체중(WEIGHT) 및 소비 칼로리 읽기</strong>: 14일 적응형 하루 소비 칼로리 리포트 계산을 위해 사용합니다.</li>
+        <li><strong>체중(WEIGHT) 읽기/쓰기</strong>: 14일 적응형 리포트와 목표 체중 추적에 사용하며, 사용자가 앱에서 체중을 입력하면 헬스 커넥트에도 함께 기록합니다.</li>
+        <li><strong>소비 칼로리(TOTAL_CALORIES_BURNED · ACTIVE_CALORIES_BURNED) 읽기</strong>: 14일 적응형 하루 소비 칼로리 리포트 계산을 위해 사용합니다.</li>
+        <li><strong>걸음 수(STEPS) 및 운동(EXERCISE) 읽기</strong>: 주간 코칭 리포트의 활동량·운동 요약에 사용합니다. 이 요약(합계·운동 종류)만 AI 코칭 생성을 위해 전송될 수 있으며 원본 기록은 전송하지 않습니다.</li>
+        <li><strong>삼성 헬스 데이터 SDK(갤럭시·삼성 헬스 설치 기기)</strong>: 허용하시면 기록한 식단을 삼성 헬스에 직접 저장(영양 쓰기)하고, 식단 표시와 적응형 리포트 계산을 위해 영양·체성분(체중)·활동 요약(총 소비 칼로리)을 읽습니다. 이 정보는 기기 안에서만 사용하며 광고·판매에 쓰지 않습니다.</li>
         <li>헬스 커넥트 데이터는 앱 내 핵심 기능 제공 목적 외에 광고, 마케팅, 제3자 판매에 일절 사용하지 않으며 Google Health Connect Permissions Policy(Limited Use)를 준수합니다.</li>
       </ul>
     </section>
@@ -100,7 +103,8 @@
       <h2>English Summary (Privacy Policy)</h2>
       <ul>
         <li>NoGram requires no account or login. Meal logs, photos, and profile settings are stored locally on your device.</li>
-        <li>Health Connect data (Nutrition, Weight, Calories Burned) is used strictly to sync meals and compute your 14-day adaptive calorie report, in full compliance with Google Health Connect Limited Use policies.</li>
+        <li>Health Connect data (Nutrition read/write, Weight read/write, Calories Burned, Steps and Exercise read) is used strictly to sync meals, track your weight goal, and compute your adaptive and weekly coaching reports, in full compliance with Google Health Connect Limited Use policies.</li>
+        <li>On Galaxy devices, with your permission, NoGram uses the Samsung Health Data SDK to write meals to Samsung Health and read Nutrition, Body Composition (weight) and Activity Summary (calories burned) for the same purposes; this data is never sold or used for ads.</li>
         <li>Meal photos/text sent for AI nutrition estimation are processed transiently and never stored on NoGram servers. Only a one-way hashed anonymous device identifier and monthly usage count are stored to enforce free-tier limits.</li>
         <li>Contact: <strong>eejyng94@gmail.com</strong></li>
       </ul>
