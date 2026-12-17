@@ -119,19 +119,57 @@
     .sec-head p { color: var(--muted); font-size: 15.5px; }
 
     /* Feature Grid */
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 26px;
+      border-radius: var(--radius); padding: 28px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(31, 29, 26, 0.06); }
+    .card-top { display: flex; align-items: center; gap: 16px; }
     .card-icon {
-      width: 44px; height: 44px; border-radius: 13px;
-      background: var(--sage-soft); color: var(--sage-dark);
+      width: 72px; height: 72px; border-radius: 18px;
+      background: #FBF9F5; border: 1px solid var(--line);
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; margin-bottom: 16px;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(31, 29, 26, 0.07);
     }
-    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .card-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.35; }
     .card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Visual Spotlight (Alternating image + copy) */
+    .spotlight-list { display: grid; gap: 24px; margin-top: 24px; }
+    .spotlight {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 26px; padding: 32px;
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; align-items: center;
+    }
+    .spotlight.reverse { grid-template-columns: 1.15fr 1fr; }
+    .spotlight.reverse .spot-media { order: 2; }
+    .spot-media {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: 20px; padding: 14px; display: flex; justify-content: center; gap: 12px;
+    }
+    .spot-media img {
+      width: 48%; max-width: 190px; border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(31, 29, 26, 0.12); display: block;
+    }
+    .spot-media.single img { width: 100%; max-width: 340px; border-radius: 16px; }
+    .spot-copy .eyebrow {
+      font-size: 12px; font-weight: 700; color: var(--sage);
+      letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .spot-copy h3 { font-size: clamp(21px, 2.8vw, 27px); letter-spacing: -0.5px; line-height: 1.28; margin-bottom: 12px; }
+    .spot-copy p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+    .spot-points { list-style: none; display: grid; gap: 8px; font-size: 14px; font-weight: 500; }
+    .spot-points li { display: flex; align-items: center; gap: 9px; }
+    .spot-points li::before {
+      content: "✓"; width: 19px; height: 19px; border-radius: 50%;
+      background: var(--sage-soft); color: var(--sage-dark); font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
 
     /* Screenshot Strip */
     .gallery-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -178,11 +216,16 @@
     .privacy-box {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 26px; padding: 36px 32px;
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
+      display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 34px; align-items: center;
     }
-    .privacy-box h3 { font-size: 24px; letter-spacing: -0.5px; margin-bottom: 10px; }
-    .privacy-box p { color: var(--muted); font-size: 15px; }
-    .privacy-list { list-style: none; display: grid; gap: 10px; }
+    .privacy-visual {
+      border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+      background: var(--bg); box-shadow: 0 12px 30px rgba(31, 29, 26, 0.08);
+    }
+    .privacy-visual img { width: 100%; display: block; }
+    .privacy-box h3 { font-size: 25px; letter-spacing: -0.5px; margin-bottom: 10px; line-height: 1.28; }
+    .privacy-box p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .privacy-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .privacy-list li {
       background: var(--bg); border-radius: 14px; padding: 12px 16px;
       font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px;
@@ -225,7 +268,8 @@
       .hero p.lead { margin: 0 auto 24px; }
       .hero-actions, .hero-badges { justify-content: center; }
       .hero-phone { width: 44%; max-width: 190px; }
-      .grid-4, .gallery-wrap, .privacy-box, .pricing-grid { grid-template-columns: 1fr; }
+      .grid-4, .gallery-wrap, .privacy-box, .pricing-grid, .spotlight, .spotlight.reverse, .privacy-list { grid-template-columns: 1fr; }
+      .spotlight.reverse .spot-media { order: 0; }
       .compare-head { display: none; }
       .compare-row { grid-template-columns: 1fr; padding: 14px 0; }
       .compare-row > div { padding: 6px 18px; }
@@ -339,24 +383,69 @@
       </div>
       <div class="grid-4">
         <div class="card">
-          <div class="card-icon">📸</div>
-          <h3 data-i18n="f1_t">음식 · 영양성분표 사진 최대 4장 분석</h3>
+          <div class="card-top">
+            <div class="card-icon"><img src="assets/icons/feat_camera.png" alt="Meal and nutrition label camera icon" loading="lazy" /></div>
+            <h3 data-i18n="f1_t">음식 · 영양성분표 사진 최대 4장 분석</h3>
+          </div>
           <p data-i18n="f1_p">한식 상차림·외식 메뉴는 물론 가공식품 영양성분표까지 찍기만 하면 노그램 AI가 칼로리와 탄단지를 자동 인식해 분리합니다.</p>
         </div>
         <div class="card">
-          <div class="card-icon">🥗</div>
-          <h3 data-i18n="f2_t">2~4인 나눔 & 음식별 먹은 양 비율</h3>
+          <div class="card-top">
+            <div class="card-icon"><img src="assets/icons/feat_portion.png" alt="Shared meal portion ratio icon" loading="lazy" /></div>
+            <h3 data-i18n="f2_t">2~5인 나눔 & 음식별 먹은 양 비율</h3>
+          </div>
           <p data-i18n="f2_p">함께 나눠 먹은 삼겹살·파스타는 인원 슬라이더로 내 몫만 계산하고, 음식 카드마다 ×0.3부터 ×2까지 먹은 비율을 세밀하게 조절할 수 있어요.</p>
         </div>
         <div class="card">
-          <div class="card-icon">💚</div>
-          <h3 data-i18n="f3_t">삼성 헬스 · 헬스 커넥트 자동 동기화</h3>
-          <p data-i18n="f3_p">저장 한 번이면 아침·점심·저녁·간식 6끼니 기준에 맞춰 삼성 헬스 음식 탭에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.</p>
+          <div class="card-top">
+            <div class="card-icon"><img src="assets/icons/feat_sync.png" alt="Two-way health sync icon" loading="lazy" /></div>
+            <h3 data-i18n="f3_t">삼성 헬스 · 헬스 커넥트 · Apple 건강 양방향 동기화</h3>
+          </div>
+          <p data-i18n="f3_p">저장 한 번이면 아침·점심·저녁·간식 6끼니와 체중이 내 건강 앱에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.</p>
         </div>
         <div class="card">
-          <div class="card-icon">📈</div>
-          <h3 data-i18n="f4_t">목표 체중 · 노그램 AI 주간 코칭</h3>
-          <p data-i18n="f4_p">7일 식단·단백질·운동·걸음 수와 목표 체중을 한눈에 집계하고, 순수 체지방 감량과 다음 주 맞춤 운동·식단 가이드를 노그램 AI가 코칭해 드립니다.</p>
+          <div class="card-top">
+            <div class="card-icon"><img src="assets/icons/feat_coach.png" alt="Weekly AI nutrition coach icon" loading="lazy" /></div>
+            <h3 data-i18n="f4_t">목표 체중 · 노그램 AI 주간 코칭 · 14일 TDEE</h3>
+          </div>
+          <p data-i18n="f4_p">7일 식단·단백질·운동·걸음 수와 목표 체중을 한눈에 집계하고, 순수 체지방 감량과 14일 실제 하루 소비 칼로리·다음 주 가이드를 코칭해 드립니다.</p>
+        </div>
+      </div>
+
+      <!-- Visual Spotlights -->
+      <div class="spotlight-list">
+        <div class="spotlight">
+          <div class="spot-media">
+            <img src="assets/02_korean_ai_scale.jpg" data-src-ko="assets/02_korean_ai_scale.jpg" data-src-en="assets/en/02_pasta_ai_scale.jpg" alt="NoGram AI Scale" loading="lazy" />
+            <img src="assets/03_samsung_health_sync.jpg" data-src-ko="assets/03_samsung_health_sync.jpg" data-src-en="assets/en/03_samsung_health_sync.jpg" alt="Two-Way Health Sync" loading="lazy" />
+          </div>
+          <div class="spot-copy">
+            <div class="eyebrow">TWO-WAY HEALTH BRIDGE</div>
+            <h3 data-i18n="spot1_t">찍어서 올리면 끝, 내 건강 앱에 그대로 쌓입니다</h3>
+            <p data-i18n="spot1_p">읽어오기만 하거나 수동으로 두 번 입력해야 했던 기존 앱과 다릅니다. 노그램에서 저장·수정·삭제한 식단과 체중이 삼성 헬스·헬스 커넥트·Apple 건강에 실시간으로 반영됩니다.</p>
+            <ul class="spot-points">
+              <li data-i18n="spot1_1">아침·점심·저녁·간식 6끼니 자동 분류 기록</li>
+              <li data-i18n="spot1_2">1탭 체중 기록 → 헬스 앱 자동 쓰기</li>
+              <li data-i18n="spot1_3">다른 앱 기록도 중복 없이 한 화면에 통합 표시</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="spotlight reverse">
+          <div class="spot-media">
+            <img src="assets/07_weekly_coach.jpg" data-src-ko="assets/07_weekly_coach.jpg" data-src-en="assets/en/07_weekly_coach.jpg" alt="Goal Weight and 7-Day Table" loading="lazy" />
+            <img src="assets/08_ai_coach.jpg" data-src-ko="assets/08_ai_coach.jpg" data-src-en="assets/en/08_ai_coach.jpg" alt="NoGram AI Weekly Coaching" loading="lazy" />
+          </div>
+          <div class="spot-copy">
+            <div class="eyebrow">WEEKLY AI COACHING &amp; 14-DAY TDEE</div>
+            <h3 data-i18n="spot2_t">기록에서 끝나지 않고, 다음 주 감량 전략까지</h3>
+            <p data-i18n="spot2_p">단순 칼로리 합계만 보여주지 않습니다. 7일간 먹은 식단·단백질과 건강 앱의 운동·걸음 수, 목표 체중 진행률을 한 번에 묶어 노그램 AI가 다음 주 맞춤 가이드를 드립니다.</p>
+            <ul class="spot-points">
+              <li data-i18n="spot2_1">주간 순 칼로리 수지 &amp; 순수 체지방 변화(7,700 kcal/kg) 계산</li>
+              <li data-i18n="spot2_2">지난주 유산소·웨이트 밸런스 + 식단 패턴 맞춤 피드백</li>
+              <li data-i18n="spot2_3">14일 체중·섭취 추세로 내 실제 하루 소비 칼로리(TDEE) 역산</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -381,6 +470,9 @@
     <!-- Privacy -->
     <section id="privacy">
       <div class="privacy-box">
+        <div class="privacy-visual">
+          <img src="assets/visual_privacy.jpg" alt="Local-First Privacy on Your Phone" loading="lazy" />
+        </div>
         <div>
           <div class="pill" style="margin-bottom:14px;"><span class="dot"></span>Local-First Privacy</div>
           <h3 data-i18n-html="priv_title">회원가입 없이,<br />내 식단과 사진은 내 폰에만</h3>
@@ -388,13 +480,13 @@
             로그인이나 계정 생성 없이 설치 즉시 바로 기록을 시작할 수 있습니다.
             모든 식사 기록, 사진, 신체 목표, 헬스 데이터는 노그램 서버가 아닌 사용자 기기 내부에만 안전하게 보관됩니다.
           </p>
+          <ul class="privacy-list">
+            <li data-i18n="priv_1">회원가입 · 로그인 절차 없음</li>
+            <li data-i18n="priv_2">식사 사진 · 기록 외부 서버 보관 0건</li>
+            <li data-i18n="priv_3">광고 · 쇼핑몰 · 제3자 판매 없음</li>
+            <li data-i18n="priv_4">Health Connect · Samsung Health 정책 준수</li>
+          </ul>
         </div>
-        <ul class="privacy-list">
-          <li data-i18n="priv_1">회원가입 · 로그인 절차 없음</li>
-          <li data-i18n="priv_2">식사 사진 · 기록 외부 서버 보관 0건</li>
-          <li data-i18n="priv_3">광고 · 제3자 건강 데이터 판매 없음</li>
-          <li data-i18n="priv_4">Google Health Connect 제한적 사용 준수</li>
-        </ul>
       </div>
     </section>
 
@@ -483,6 +575,16 @@
         f3_p: "저장 한 번이면 아침·점심·저녁·간식 6끼니와 체중이 내 건강 앱에 자동 반영되며, 수정·삭제까지 함께 동기화됩니다.",
         f4_t: "목표 체중 · 노그램 AI 주간 코칭 · 14일 TDEE",
         f4_p: "7일 식단·단백질·운동·걸음 수와 목표 체중을 한눈에 집계하고, 순수 체지방 감량과 14일 실제 하루 소비 칼로리·다음 주 가이드를 코칭해 드립니다.",
+        spot1_t: "찍어서 올리면 끝, 내 건강 앱에 그대로 쌓입니다",
+        spot1_p: "읽어오기만 하거나 수동으로 두 번 입력해야 했던 기존 앱과 다릅니다. 노그램에서 저장·수정·삭제한 식단과 체중이 삼성 헬스·헬스 커넥트·Apple 건강에 실시간으로 반영됩니다.",
+        spot1_1: "아침·점심·저녁·간식 6끼니 자동 분류 기록",
+        spot1_2: "1탭 체중 기록 → 헬스 앱 자동 쓰기",
+        spot1_3: "다른 앱 기록도 중복 없이 한 화면에 통합 표시",
+        spot2_t: "기록에서 끝나지 않고, 다음 주 감량 전략까지",
+        spot2_p: "단순 칼로리 합계만 보여주지 않습니다. 7일간 먹은 식단·단백질과 건강 앱의 운동·걸음 수, 목표 체중 진행률을 한 번에 묶어 노그램 AI가 다음 주 맞춤 가이드를 드립니다.",
+        spot2_1: "주간 순 칼로리 수지 & 순수 체지방 변화(7,700 kcal/kg) 계산",
+        spot2_2: "지난주 유산소·웨이트 밸런스 + 식단 패턴 맞춤 피드백",
+        spot2_3: "14일 체중·섭취 추세로 내 실제 하루 소비 칼로리(TDEE) 역산",
         scr_heading: "눈이 편안한 모던 키친 디자인",
         scr_sub: "복잡한 숫자 표 대신 따뜻한 크림·세이지 톤으로 매일 열어보고 싶은 식단 기록 화면을 만들었습니다.",
         priv_title: "회원가입 없이,<br />내 식단과 사진은 내 폰에만",
@@ -537,6 +639,16 @@
         f3_p: "Save once and sync meals (6 slots) and weight straight to your health hub. Edits and deletes stay in sync too.",
         f4_t: "Goal Weight, NoGram AI Weekly Coach & 14-Day TDEE",
         f4_p: "Track goal weight with 1-tap weight sync, view 7-day meals, workouts & pure fat change, and get tailored next-week coaching from NoGram AI.",
+        spot1_t: "Snap Once — Written Cleanly Into Your Own Health App",
+        spot1_p: "Unlike read-only trackers that trap your logs, every meal and weight you save, edit, or delete in NoGram stays in true two-way sync with Samsung Health, Health Connect, and Apple Health.",
+        spot1_1: "Auto-categorized across all 6 meal slots",
+        spot1_2: "1-tap weight logging synced straight back to your health hub",
+        spot1_3: "External health app entries shown alongside without duplicates",
+        spot2_t: "Beyond Calorie Numbers — Your Weekly Fat-Loss Playbook",
+        spot2_p: "NoGram brings your 7-day meals, protein, workouts, steps, and goal weight into one view, then generates tailored next-week guidance with NoGram AI.",
+        spot2_1: "Automatic weekly net calorie balance & pure fat change (7,700 kcal/kg)",
+        spot2_2: "Actionable feedback on your cardio/strength mix & meal habits",
+        spot2_3: "14-day adaptive TDEE calculated from your real weight trend",
         scr_heading: "Calm Modern Kitchen Aesthetic",
         scr_sub: "Warm cream and sage tones designed to make daily nutrition tracking feel effortless instead of clinical.",
         priv_title: "No Account Needed.<br />Your Meals Stay on Your Phone.",
